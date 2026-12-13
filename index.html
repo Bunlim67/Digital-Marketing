@@ -1,0 +1,4103 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ជំពូកទី ៨៖ ការរៀបចំផែនការយុទ្ធនាការឌីជីថល — Flork Doodle Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #3b4cca;
+      --blue-bright: #2563eb;
+      --blue-soft: #dbeafe;
+      --pink: #ec4899;
+      --pink-pastel: #f472b6;
+      --pink-soft: #fce7f3;
+      --ink: #1f2937;
+      --ink-muted: #4b5563;
+      --yellow: #facc15;
+      --yellow-soft: #fef9c3;
+      --grid-line: #e5e7eb;
+      --paper: #ffffff;
+      --desk-bg: #f3f4f6;
+      --font-display: 'Fredoka', 'Kantumruy Pro', 'Battambang', sans-serif;
+      --font-body: 'Patrick Hand', 'Kantumruy Pro', 'Battambang', cursive, sans-serif;
+      --font-khmer: 'Kantumruy Pro', 'Battambang', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--desk-bg);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(59, 76, 202, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(236, 72, 153, 0.09) 0%, transparent 45%);
+      color: var(--ink);
+      font-family: var(--font-body);
+      user-select: none;
+    }
+
+    html[lang="km"] body,
+    html[lang="km"] .slide-stage,
+    html[lang="km"] .overview-modal {
+      font-family: var(--font-khmer);
+    }
+
+    html[lang="km"] h1,
+    html[lang="km"] h2,
+    html[lang="km"] h3,
+    html[lang="km"] h4,
+    html[lang="km"] .marker-title,
+    html[lang="km"] .thankyou-title,
+    html[lang="km"] .hero-main-title,
+    html[lang="km"] .hero-subtitle,
+    html[lang="km"] .doodle-btn,
+    html[lang="km"] .chart-mode-btn {
+      font-family: var(--font-khmer);
+      letter-spacing: 0;
+    }
+
+    /* Khmer sizing refinements so 1280x720 stage never clips */
+    html[lang="km"] .hero-main-title { font-size: 54px; line-height: 1.15; }
+    html[lang="km"] .hero-subtitle { font-size: 26px; line-height: 1.3; }
+    html[lang="km"] .hero-khmer-sub { font-size: 17px; }
+    html[lang="km"] .marker-title { font-size: 34px; line-height: 1.22; }
+    html[lang="km"] .thankyou-title { font-size: 72px; line-height: 1.15; }
+    html[lang="km"] .team-role { font-size: 13.5px; }
+    html[lang="km"] .team-desc { font-size: 13px; line-height: 1.38; }
+    html[lang="km"] .roadmap-card h3 { font-size: 17px; }
+    html[lang="km"] .roadmap-card p { font-size: 13.5px; line-height: 1.38; }
+    html[lang="km"] .compare-card h3 { font-size: 20px; }
+    html[lang="km"] .compare-list li { font-size: 15px; line-height: 1.4; }
+    html[lang="km"] .ladder-label { font-size: 14px; }
+    html[lang="km"] .ladder-bar-text { font-size: 13.5px; }
+    html[lang="km"] .ladder-detail-card p { font-size: 15px; line-height: 1.42; }
+    html[lang="km"] .funnel-sub { font-size: 13.5px; }
+    html[lang="km"] .smart-banner p { font-size: 14.5px; line-height: 1.4; }
+    html[lang="km"] .insight-card h3 { font-size: 18px; }
+    html[lang="km"] .insight-card p { font-size: 14.5px; line-height: 1.4; }
+    html[lang="km"] .seg-table th { font-size: 14px; }
+    html[lang="km"] .seg-table td { font-size: 13.5px; line-height: 1.35; }
+    html[lang="km"] .matrix-quad h4 { font-size: 16px; }
+    html[lang="km"] .matrix-quad p { font-size: 13.5px; line-height: 1.35; }
+    html[lang="km"] .cta-box li { font-size: 14px; line-height: 1.38; }
+    html[lang="km"] .stacked-row-title { font-size: 14px; }
+    html[lang="km"] .chart-detail-callout { font-size: 14px; line-height: 1.36; }
+    html[lang="km"] .timeline-phase h4 { font-size: 16px; }
+    html[lang="km"] .timeline-phase p { font-size: 14px; line-height: 1.38; }
+    html[lang="km"] .attr-row { font-size: 14px; }
+    html[lang="km"] .fb-card h3 { font-size: 18px; }
+    html[lang="km"] .fb-card p { font-size: 14px; line-height: 1.4; }
+    html[lang="km"] .qa-card { font-size: 18px; }
+
+    /* Fullscreen viewport wrapper */
+    .viewport-wrapper {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fixed 1280x720 16:9 stage scaled via JS */
+    .slide-stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 4px solid var(--ink);
+      border-radius: 26px 14px 24px 16px / 16px 24px 14px 26px;
+      box-shadow: 10px 10px 0 var(--ink), 0 22px 45px rgba(31, 41, 55, 0.16);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Subtle vertical pink notebook margin line */
+    .slide-stage::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 56px;
+      width: 2px;
+      background: rgba(244, 114, 182, 0.42);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top utility bar inside the stage */
+    .stage-topbar {
+      position: absolute;
+      top: 14px;
+      left: 28px;
+      right: 28px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .stage-topbar > * {
+      pointer-events: auto;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 22px 8px 20px 10px / 10px 20px 8px 22px;
+      padding: 5px 14px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--blue);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 2px solid var(--ink);
+      display: inline-block;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doodle-btn {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px 6px 16px 8px / 8px 16px 6px 14px;
+      padding: 5px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .doodle-btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 5px 0 var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .doodle-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .doodle-btn.is-pink:hover {
+      box-shadow: 4px 5px 0 var(--pink);
+      background: var(--pink-soft);
+    }
+
+    .doodle-btn.is-active {
+      background: var(--yellow-soft);
+      box-shadow: 3px 3px 0 var(--pink);
+    }
+
+    /* Slides Deck */
+    .slides-deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 68px 56px 68px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.36s;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Staggered pop-in on active slide */
+    .slide.is-active .pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide.is-active .pop-d1 { animation-delay: 0.06s; }
+    .slide.is-active .pop-d2 { animation-delay: 0.13s; }
+    .slide.is-active .pop-d3 { animation-delay: 0.20s; }
+    .slide.is-active .pop-d4 { animation-delay: 0.27s; }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Common Sketchy Typography & Cards */
+    .slide-heading-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 14px;
+    }
+
+    .marker-title-block {
+      position: relative;
+      display: inline-block;
+    }
+
+    .marker-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.1;
+      color: var(--blue);
+      text-shadow: 3px 3px 0 var(--pink-pastel);
+      letter-spacing: 0.4px;
+    }
+
+    .underline-svg {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: 12px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+
+    .heading-right-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-tag {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 5px 14px;
+      background: var(--yellow-soft);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px 8px 18px 10px / 10px 18px 8px 20px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(1.2deg);
+      white-space: nowrap;
+    }
+
+    .sketch-card {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 5px 5px 0 var(--ink);
+      position: relative;
+    }
+
+    .sketch-card.shadow-blue { box-shadow: 5px 5px 0 var(--blue); }
+    .sketch-card.shadow-pink { box-shadow: 5px 5px 0 var(--pink-pastel); }
+    .sketch-card.shadow-yellow { box-shadow: 5px 5px 0 var(--yellow); }
+
+    .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 16px;
+      border: 2px solid var(--ink);
+      opacity: 0.92;
+      z-index: 2;
+    }
+
+    .tape.blue { background: var(--blue-soft); }
+    .tape.pink { background: var(--pink-soft); }
+    .tape.yellow { background: var(--yellow-soft); }
+
+    /* Flork Doodle Character Animations */
+    .flork-wrap {
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+
+    .flork-wrap:hover {
+      transform: translateY(-5px) scale(1.04) rotate(-1.5deg);
+    }
+
+    .flork-wrap.is-bouncing {
+      animation: florkSquash 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes florkSquash {
+      0% { transform: scale(1, 1) translateY(0); }
+      25% { transform: scale(1.14, 0.86) translateY(6px); }
+      55% { transform: scale(0.92, 1.1) translateY(-14px); }
+      80% { transform: scale(1.04, 0.96) translateY(2px); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+
+    .flork-float { animation: gentleFloat 3.4s ease-in-out infinite; }
+    .flork-float-alt { animation: gentleFloat 3.9s ease-in-out 0.6s infinite; }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+
+    .flork-wave-arm {
+      transform-origin: 88px 94px;
+      animation: waveArm 1.4s ease-in-out infinite;
+    }
+
+    .flork-wave-arm-center {
+      transform-origin: 104px 98px;
+      animation: waveArm 1.3s ease-in-out 0.2s infinite;
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    .sweat-bob {
+      animation: sweatBob 1.5s ease-in-out infinite;
+    }
+
+    @keyframes sweatBob {
+      0%, 100% { transform: translateY(0); opacity: 0.95; }
+      50% { transform: translateY(5px); opacity: 0.55; }
+    }
+
+    /* Speech Bubbles */
+    .speech-bubble {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px 14px 20px 12px / 14px 18px 12px 20px;
+      padding: 3px 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      position: relative;
+      white-space: nowrap;
+      margin-bottom: 5px;
+      transition: transform 0.2s ease;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      border-right: 2.5px solid var(--ink);
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .speech-bubble.blue { background: var(--blue-soft); color: var(--blue); }
+    .speech-bubble.pink { background: var(--pink-soft); color: var(--pink); }
+    .speech-bubble.yellow { background: var(--yellow-soft); color: var(--ink); }
+
+    .flork-wrap.is-bouncing .speech-bubble {
+      transform: scale(1.12) rotate(-2deg);
+    }
+
+    /* =========================================================
+       SLIDE 1: TITLE SLIDE
+       ========================================================= */
+    .slide-title-layout {
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      padding-top: 72px;
+      padding-bottom: 64px;
+    }
+
+    .hero-banner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px 6px 18px 8px / 8px 18px 6px 16px;
+      padding: 4px 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 10px;
+      transform: rotate(-1deg);
+    }
+
+    .hero-main-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.04;
+      color: var(--blue);
+      text-shadow: 4px 4px 0 var(--pink-pastel), 6px 6px 0 var(--ink);
+      letter-spacing: 1px;
+    }
+
+    .hero-underline-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 8px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--pink);
+      text-shadow: 2px 2px 0 var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .hero-khmer-sub {
+      font-family: var(--font-khmer);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .meta-pill {
+      padding: 5px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px 8px 16px 10px / 10px 16px 8px 18px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14.5px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .meta-pill.blue { background: var(--blue-soft); color: var(--blue); }
+    .meta-pill.pink { background: var(--pink-soft); color: var(--pink); }
+    .meta-pill.yellow { background: var(--yellow-soft); color: var(--ink); }
+    .meta-pill.white { background: #ffffff; color: var(--ink); }
+
+    .hero-flork-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 54px;
+    }
+
+    /* =========================================================
+       SLIDE 2: OUR TEAM (5 MEMBERS)
+       ========================================================= */
+    .team-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .team-card {
+      padding: 16px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-bottom: 2.5px dashed var(--pink-pastel);
+      outline: none;
+      cursor: text;
+      border-radius: 6px;
+      user-select: text;
+      -webkit-user-select: text;
+      min-width: 96px;
+      max-width: 100%;
+    }
+
+    .team-name:focus {
+      background: var(--yellow-soft);
+      border-bottom-style: solid;
+      border-bottom-color: var(--blue);
+    }
+
+    .team-role {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--blue);
+      margin-top: 7px;
+      line-height: 1.25;
+    }
+
+    .team-card.is-pink-role .team-role {
+      color: var(--pink);
+    }
+
+    .team-desc {
+      font-size: 15px;
+      line-height: 1.28;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .team-edit-tip {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: center;
+      padding: 6px 16px;
+      background: var(--yellow-soft);
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       SLIDE 3: 6-STEP ROADMAP (PDF SLIDE 2)
+       ========================================================= */
+    .roadmap-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .roadmap-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .roadmap-divider {
+      border-top: 2.5px dashed rgba(236, 72, 153, 0.45);
+      margin: 2px 0;
+    }
+
+    .roadmap-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px 6px 14px 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      color: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .step-badge.blue { background: var(--blue); }
+    .step-badge.pink { background: var(--pink); }
+
+    .roadmap-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .roadmap-card p {
+      font-size: 16.5px;
+      line-height: 1.28;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================
+       SLIDE 4: PUSH VS PULL (PDF SLIDE 3)
+       ========================================================= */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .compare-divider {
+      width: 2px;
+      border-left: 3px dashed rgba(236, 72, 153, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .compare-vs-badge {
+      position: absolute;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .compare-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compare-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px 8px 16px 10px;
+      border: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .icon-badge.pink { background: var(--pink-soft); }
+    .icon-badge.blue { background: var(--blue-soft); }
+    .icon-badge.yellow { background: var(--yellow-soft); }
+
+    .compare-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compare-list li {
+      font-size: 18.5px;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .compare-list li::before {
+      content: "➜";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .compare-card.is-push .compare-list li::before {
+      color: var(--pink);
+    }
+
+    .compare-bottom-flork {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: var(--yellow-soft);
+    }
+
+    /* =========================================================
+       SLIDE 5: STEP 1 MEASUREMENT LADDER (PDF SLIDE 4)
+       ========================================================= */
+    .ladder-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ladder-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .ladder-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .ladder-track {
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ladder-bar {
+      height: 42px;
+      width: 0%;
+      border: 3px solid var(--ink);
+      border-radius: 14px 20px 14px 18px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ladder-row:hover .ladder-bar,
+    .ladder-row.is-selected .ladder-bar {
+      transform: translateX(4px) scaleY(1.04);
+      box-shadow: 5px 5px 0 var(--blue);
+    }
+
+    .ladder-bar-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .ladder-bar.c-pink { background: var(--pink); color: #ffffff; }
+    .ladder-bar.c-pastel { background: var(--pink-pastel); color: #ffffff; }
+    .ladder-bar.c-blue { background: var(--blue); color: #ffffff; }
+    .ladder-bar.c-bright { background: var(--blue-bright); color: #ffffff; }
+    .ladder-bar.c-yellow { background: var(--yellow); color: var(--ink); }
+    .ladder-bar.c-pinksoft { background: var(--pink-soft); color: var(--ink); }
+    .ladder-bar.c-bluesoft { background: var(--blue-soft); color: var(--ink); }
+
+    .ladder-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ladder-detail-card {
+      width: 100%;
+      padding: 16px 18px;
+      background: var(--yellow-soft);
+    }
+
+    .ladder-detail-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .ladder-detail-card p {
+      font-size: 17.5px;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       SLIDE 6: AD EFFECTIVENESS FUNNEL & SMART (PDF SLIDE 5)
+       ========================================================= */
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .funnel-card {
+      padding: 20px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .funnel-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .funnel-num.blue { color: var(--blue); }
+    .funnel-num.pink { color: var(--pink); }
+
+    .funnel-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .funnel-sub {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      background: var(--yellow-soft);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 3px 10px;
+      margin-top: 2px;
+    }
+
+    .funnel-arrow {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--pink);
+    }
+
+    .smart-banner {
+      padding: 16px 22px;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .smart-banner-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .smart-banner-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .smart-pill {
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      padding: 3px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+    }
+
+    .budget-pill {
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      padding: 3px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+    }
+
+    .smart-banner p {
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       SLIDE 7: STEP 2 CAMPAIGN INSIGHT (PDF SLIDE 6)
+       ========================================================= */
+    .insight-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 6px;
+    }
+
+    .insight-card {
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--ink);
+    }
+
+    .insight-card p {
+      font-size: 17.5px;
+      line-height: 1.32;
+      color: var(--ink-muted);
+    }
+
+    .ebiz-strip {
+      margin-top: 18px;
+      padding: 12px 20px;
+      background: var(--blue-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ebiz-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .ebiz-chip {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 2px 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    /* =========================================================
+       SLIDE 8: STEP 3 SEGMENTATION TABLE (PDF SLIDE 7)
+       ========================================================= */
+    .seg-layout {
+      display: grid;
+      grid-template-columns: 1.72fr 0.62fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .seg-table-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .seg-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .seg-table th {
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15.5px;
+      text-align: left;
+      padding: 9px 14px;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .seg-table td {
+      padding: 8px 14px;
+      font-size: 16px;
+      line-height: 1.25;
+      border-bottom: 2px solid rgba(31, 41, 55, 0.14);
+      vertical-align: middle;
+    }
+
+    .seg-table tr:nth-child(even) td {
+      background: var(--pink-soft);
+    }
+
+    .seg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .seg-attr-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .rfm-badge {
+      display: inline-block;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 1px 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .seg-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .channel-pills-box {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--yellow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .channel-pills-box h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--blue);
+    }
+
+    .channel-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .channel-chip {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       SLIDE 9: STEP 4 CONTENT MATRIX (PDF SLIDE 8)
+       ========================================================= */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .matrix-shell {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .matrix-axis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--blue);
+      padding: 0 8px;
+    }
+
+    .matrix-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .matrix-quad {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px 10px 18px 12px;
+      padding: 13px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .matrix-quad.q-entertain { background: var(--yellow-soft); }
+    .matrix-quad.q-inspire { background: var(--pink-soft); }
+    .matrix-quad.q-educate { background: var(--blue-soft); }
+    .matrix-quad.q-convince { background: var(--pink); color: #ffffff; }
+
+    .matrix-quad h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .matrix-quad p {
+      font-size: 16px;
+      line-height: 1.28;
+    }
+
+    .matrix-quad.q-convince p {
+      color: #ffffff;
+    }
+
+    .matrix-axis-bottom {
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .cta-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cta-box {
+      padding: 15px 18px;
+      background: #ffffff;
+    }
+
+    .cta-box h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+
+    .cta-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cta-box li {
+      font-size: 16.5px;
+      line-height: 1.26;
+      padding-left: 20px;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .cta-box li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       SLIDE 10: STEP 5 BUDGETING & MEDIA MIX (PDF SLIDE 9)
+       ========================================================= */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1.56fr 0.78fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .chart-panel {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chart-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .chart-toggle-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .chart-mode-btn {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 5px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 12px 6px 12px 6px;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: background-color 0.15s ease;
+    }
+
+    .chart-mode-btn.is-active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      display: inline-block;
+    }
+
+    .legend-dot.blue { background: var(--blue); }
+    .legend-dot.pink { background: var(--pink-pastel); }
+    .legend-dot.yellow { background: var(--yellow); }
+
+    /* Stacked horizontal chart (Mode 1) */
+    .stacked-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .stacked-row {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stacked-row-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .stacked-track {
+      height: 36px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      background: #f9fafb;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.14s ease;
+    }
+
+    .stacked-row:hover .stacked-track,
+    .stacked-row.is-selected .stacked-track {
+      transform: translateY(-2px);
+      box-shadow: 4px 5px 0 var(--blue);
+    }
+
+    .stacked-seg {
+      height: 100%;
+      width: 0%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      border-right: 2px solid var(--ink);
+      transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .stacked-seg:last-child { border-right: none; }
+    .stacked-seg.blue { background: var(--blue); color: #ffffff; }
+    .stacked-seg.pink { background: var(--pink-pastel); color: #ffffff; }
+    .stacked-seg.yellow { background: var(--yellow); color: var(--ink); }
+
+    /* Vertical ROI bar chart (Mode 2) */
+    .bar-chart-area {
+      height: 224px;
+      border-left: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      padding: 20px 10px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 10px;
+      background:
+        repeating-linear-gradient(
+          to top,
+          transparent 0,
+          transparent 44px,
+          rgba(229, 231, 235, 0.85) 44px,
+          rgba(229, 231, 235, 0.85) 46px
+        );
+    }
+
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .bar-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .bar-rect {
+      width: 68%;
+      max-width: 66px;
+      height: 0%;
+      border: 3px solid var(--ink);
+      border-bottom: none;
+      border-radius: 12px 10px 0 0 / 16px 12px 0 0;
+      box-shadow: 4px 0 0 rgba(31, 41, 55, 0.16);
+      transition: height 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s ease;
+    }
+
+    .bar-rect.blue { background: var(--blue); }
+    .bar-rect.pink { background: var(--pink-pastel); }
+    .bar-rect.yellow { background: var(--yellow); }
+
+    .bar-labels-row {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      padding: 6px 10px 0;
+    }
+
+    .bar-label {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12.5px;
+      line-height: 1.15;
+    }
+
+    .chart-detail-callout {
+      padding: 9px 14px;
+      background: var(--yellow-soft);
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      font-size: 16px;
+      line-height: 1.26;
+      color: var(--ink);
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .budget-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .budget-note {
+      padding: 13px 15px;
+      font-size: 16.5px;
+      line-height: 1.28;
+    }
+
+    .budget-note strong {
+      font-family: var(--font-display);
+      color: var(--blue);
+    }
+
+    /* =========================================================
+       SLIDE 11: STEP 6 SCHEDULE & ATTRIBUTION (PDF SLIDE 10)
+       ========================================================= */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.92fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .timeline-card {
+      padding: 20px 22px;
+      background: var(--pink-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .timeline-phase {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px 10px 18px 12px;
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .phase-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .phase-dot.blue { background: var(--blue); }
+    .phase-dot.pink { background: var(--pink); }
+    .phase-dot.yellow { background: var(--yellow); }
+
+    .timeline-phase h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .timeline-phase p {
+      font-size: 16.5px;
+      line-height: 1.28;
+      color: var(--ink-muted);
+    }
+
+    .attr-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .attr-card {
+      padding: 15px 18px;
+      background: var(--blue-soft);
+    }
+
+    .attr-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18.5px;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .attr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .attr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .attr-tag {
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 1px 8px;
+      font-family: var(--font-display);
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       SLIDE 12: FACEBOOK CASE STUDY (PDF SLIDE 11)
+       ========================================================= */
+    .fb-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 6px;
+    }
+
+    .fb-card {
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fb-circle-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .fb-circle-icon.blue { background: var(--blue); }
+    .fb-circle-icon.pink { background: var(--pink); }
+    .fb-circle-icon.yellow { background: var(--yellow); }
+
+    .fb-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .fb-card p {
+      font-size: 17px;
+      line-height: 1.32;
+      color: var(--ink-muted);
+    }
+
+    .future-strip {
+      margin-top: 18px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--blue-soft);
+    }
+
+    .future-strip-text h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .future-strip-text p {
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.28;
+    }
+
+    /* =========================================================
+       SLIDE 13: THANK YOU (PDF SLIDE 12)
+       ========================================================= */
+    .slide-thankyou-layout {
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      padding-top: 74px;
+      padding-bottom: 64px;
+    }
+
+    .thankyou-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .thankyou-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 82px;
+      line-height: 1;
+      color: var(--blue);
+      text-shadow: 5px 5px 0 var(--pink-pastel), 7px 7px 0 var(--ink);
+      letter-spacing: 2px;
+    }
+
+    .qa-card {
+      margin-top: 14px;
+      padding: 11px 24px;
+      background: var(--pink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .thankyou-florks {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 54px;
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       BOTTOM NAVIGATION & PROGRESS BAR
+       ========================================================= */
+    .stage-bottombar {
+      position: absolute;
+      bottom: 12px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 30;
+    }
+
+    .nav-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-counter-pill {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px 8px 14px 10px;
+      padding: 4px 15px;
+      box-shadow: 3px 3px 0 var(--pink-pastel);
+    }
+
+    .keyboard-hint {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 3px 10px;
+      border-radius: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 7.6923%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--pink) 100%);
+      border-right: 2.5px solid var(--ink);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================
+       OVERVIEW / GRID VIEW MODAL
+       ========================================================= */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 55, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .overview-modal.is-open {
+      display: flex;
+      animation: fadeInModal 0.2s ease;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .overview-sheet {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 4px solid var(--ink);
+      border-radius: 22px 14px 24px 16px;
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 22px 26px 26px;
+    }
+
+    .overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .overview-header h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--blue);
+      text-shadow: 2px 2px 0 var(--pink-pastel);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .overview-card {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 18px 10px 20px 12px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .overview-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 7px 0 var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .overview-card.is-current {
+      background: var(--pink-soft);
+      box-shadow: 6px 6px 0 var(--pink);
+    }
+
+    .overview-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .overview-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 9px;
+      background: var(--blue);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+    }
+
+    .overview-card.is-current .overview-num {
+      background: var(--pink);
+    }
+
+    .overview-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .overview-card p {
+      font-size: 14.5px;
+      line-height: 1.25;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-wrapper" id="viewport-wrapper">
+    <main class="slide-stage" id="slide-stage" role="region" aria-label="Chapter 8 Digital Media Campaign Planning Slide Deck">
+
+      <!-- TOP UTILITY BAR -->
+      <header class="stage-topbar">
+        <div class="brand-pill">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span data-i18n="brand">ជំពូកទី ៨ · ទីផ្សារឌីជីថល</span>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="btn-lang" class="doodle-btn is-pink" type="button" title="Switch Khmer / English">
+            <span aria-hidden="true">🌐</span>
+            <span id="lang-label">EN / ខ្មែរ</span>
+          </button>
+          <button id="btn-overview" class="doodle-btn" type="button" title="Slide Overview Grid (G / O)">
+            <span aria-hidden="true">⊞</span>
+            <span data-i18n="btnOverview">ទិដ្ឋភាពរួម</span>
+          </button>
+          <button id="btn-fullscreen" class="doodle-btn" type="button" title="Toggle Fullscreen (F)">
+            <span aria-hidden="true">⛶</span>
+            <span id="fullscreen-label" data-i18n="btnFullscreen">ពេញអេក្រង់</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- SLIDES CONTAINER (13 SLIDES) -->
+      <div class="slides-deck" id="slides-deck">
+
+        <!-- =====================================================
+             SLIDE 1: TITLE SLIDE (PDF Slide 1)
+             ===================================================== -->
+        <section class="slide slide-title-layout is-active" data-slide="1" aria-label="Slide 1: Title">
+          <div class="hero-banner">
+            <div class="hero-kicker pop-in pop-d1" data-i18n="s1Kicker">
+              សាកលវិទ្យាល័យវេស្ទើន · ទីផ្សារឌីជីថល
+            </div>
+            <h1 class="hero-main-title pop-in pop-d1" data-i18n="s1Title">បទបង្ហាញគម្រោង</h1>
+            <div class="hero-underline-wrap pop-in pop-d2" aria-hidden="true">
+              <svg width="440" height="16" viewBox="0 0 440 16" fill="none">
+                <path d="M8 10 C95 3, 185 15, 250 7 C325 2, 395 13, 432 6" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+                <path d="M28 14 C135 9, 280 16, 412 11" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+              </svg>
+            </div>
+            <div class="hero-subtitle pop-in pop-d2" data-i18n="s1Subtitle">ជំពូកទី ៨៖ ការរៀបចំផែនការយុទ្ធនាការសម្រាប់ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល</div>
+            <div class="hero-khmer-sub pop-in pop-d3" data-i18n="s1AltSub">
+              Chapter 8: Campaign Planning for Digital Media · Western University
+            </div>
+            <div class="hero-pills pop-in pop-d3">
+              <span class="meta-pill blue" data-i18n="pillSteps">៦ ជំហានផែនការ</span>
+              <span class="meta-pill pink" data-i18n="pillMembers">សមាជិក ៥ នាក់</span>
+              <span class="meta-pill yellow" data-i18n="pillReach">21.7M ការមើលឃើញ</span>
+              <span class="meta-pill white" data-i18n="pillCase">ករណីសិក្សា Facebook</span>
+            </div>
+          </div>
+
+          <div class="hero-flork-row pop-in pop-d4">
+            <!-- Flork 1: Megaphone -->
+            <div class="flork-wrap flork-float" title="Click me!">
+              <div class="speech-bubble pink">PULL &gt; PUSH!</div>
+              <svg width="134" height="136" viewBox="0 0 142 145" fill="none">
+                <path d="M44 139 C40 98, 44 54, 58 34 C68 18, 88 20, 94 36 C102 58, 102 100, 100 139 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="65" cy="52" r="3.6" fill="#1f2937"/>
+                <circle cx="83" cy="52" r="3.6" fill="#1f2937"/>
+                <path d="M63 65 Q73 72 83 64" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                <ellipse cx="56" cy="61" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="90" cy="61" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <path d="M46 92 C32 90, 26 80, 28 70" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <path d="M8 62 L28 54 L28 76 L8 68 Z" fill="#f472b6" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="24" y="62" width="7" height="11" rx="2" fill="#facc15" stroke="#1f2937" stroke-width="2.5"/>
+                <path d="M4 58 L1 54 M3 65 L-1 65 M4 72 L1 76" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M98 92 C114 84, 120 74, 124 62" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Flork 2: Target Chart -->
+            <div class="flork-wrap flork-float-alt" title="Click me!">
+              <div class="speech-bubble blue">SMART GOALS!</div>
+              <svg width="154" height="148" viewBox="0 0 164 156" fill="none">
+                <path d="M20 34 L24 22 L28 34 L40 38 L28 42 L24 54 L20 42 L8 38 Z" fill="#facc15" stroke="#1f2937" stroke-width="2"/>
+                <path d="M134 28 L137 18 L140 28 L150 31 L140 34 L137 44 L134 34 L124 31 Z" fill="#f472b6" stroke="#1f2937" stroke-width="2"/>
+                <path d="M52 150 C48 106, 52 56, 66 32 C76 16, 98 18, 106 36 C114 60, 114 108, 112 150 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M68 50 Q73 43 78 50" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M88 50 Q93 43 98 50" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M73 62 Q83 74 93 62 Z" fill="#f472b6" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="64" cy="60" rx="6" ry="3.5" fill="#f472b6" opacity="0.7"/>
+                <ellipse cx="102" cy="60" rx="6" ry="3.5" fill="#f472b6" opacity="0.7"/>
+                <path d="M54 98 C38 90, 36 74, 48 64" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <path d="M110 98 C126 88, 132 70, 128 56" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="132" cy="48" r="18" fill="#dbeafe" stroke="#1f2937" stroke-width="3"/>
+                <circle cx="132" cy="48" r="11" fill="#ffffff" stroke="#ec4899" stroke-width="2.8"/>
+                <circle cx="132" cy="48" r="4.5" fill="#3b4cca"/>
+                <path d="M144 36 L154 26 M149 26 L154 26 L154 31" stroke="#1f2937" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Flork 3: Smartphone -->
+            <div class="flork-wrap flork-float" title="Click me!">
+              <div class="speech-bubble yellow">ROAS UP!</div>
+              <svg width="134" height="136" viewBox="0 0 142 145" fill="none">
+                <path d="M42 139 C40 98, 44 54, 56 34 C66 18, 86 22, 92 40 C98 62, 98 100, 96 139 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="63" cy="54" r="3.6" fill="#1f2937"/>
+                <circle cx="81" cy="54" r="3.6" fill="#1f2937"/>
+                <path d="M66 67 Q73 74 80 67" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                <ellipse cx="54" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="89" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <path d="M44 94 C28 90, 22 76, 28 64" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <path d="M96 94 C110 96, 116 84, 112 72" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <rect x="100" y="54" width="26" height="40" rx="5" transform="rotate(8 100 54)" fill="#dbeafe" stroke="#1f2937" stroke-width="3"/>
+                <path d="M104 78 L110 72 L114 75 L120 65" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="110" cy="87" r="2" fill="#1f2937"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 2: OUR TEAM (5 MEMBERS)
+             ===================================================== -->
+        <section class="slide" data-slide="2" aria-label="Slide 2: Our Team (5 Members)">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s2Title">ក្រុមការងាររបស់យើង</h2>
+              <svg class="underline-svg" viewBox="0 0 260 12" fill="none">
+                <path d="M4 8 C60 2, 130 12, 245 5" stroke="#3b4cca" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s2Tag">សមាជិក ៥ នាក់</div>
+          </div>
+
+          <div class="team-grid-5">
+            <!-- Member 1: Glasses -->
+            <article class="sketch-card shadow-blue team-card pop-in pop-d1">
+              <div class="tape blue" aria-hidden="true"></div>
+              <div class="flork-wrap" title="Click me!">
+                <div class="speech-bubble blue">PUSH/PULL!</div>
+                <svg width="94" height="98" viewBox="0 0 118 122" fill="none">
+                  <path d="M36 118 C34 86, 38 46, 50 28 C58 14, 76 16, 82 32 C88 52, 88 88, 86 118 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="47" y="42" width="15" height="12" rx="3" fill="#dbeafe" stroke="#1f2937" stroke-width="2.8"/>
+                  <rect x="67" y="42" width="15" height="12" rx="3" fill="#dbeafe" stroke="#1f2937" stroke-width="2.8"/>
+                  <path d="M62 47 L67 47" stroke="#1f2937" stroke-width="2.8"/>
+                  <circle cx="54.5" cy="48" r="2.5" fill="#1f2937"/>
+                  <circle cx="74.5" cy="48" r="2.5" fill="#1f2937"/>
+                  <path d="M58 63 Q65 69 72 63" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="48" cy="59" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <ellipse cx="81" cy="59" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <path d="M38 84 C24 80, 20 68, 26 58" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M85 84 C98 88, 102 76, 98 66" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="team-name" contenteditable="true" spellcheck="false" data-i18n="m1Name">សមាជិកទី ១</div>
+              <div class="team-role" data-i18n="m1Role">អ្នកយុទ្ធសាស្ត្រយុទ្ធនាការ</div>
+              <p class="team-desc" data-i18n="m1Desc">ណែនាំជំពូក, Push ទល់ Pull និងជណ្ដើរវាស់វែងជំហាន ១។</p>
+            </article>
+
+            <!-- Member 2: Headphones -->
+            <article class="sketch-card shadow-pink team-card is-pink-role pop-in pop-d2">
+              <div class="tape pink" aria-hidden="true"></div>
+              <div class="flork-wrap" title="Click me!">
+                <div class="speech-bubble pink">FUNNEL!</div>
+                <svg width="94" height="98" viewBox="0 0 118 122" fill="none">
+                  <path d="M39 48 C38 16, 86 16, 85 48" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M36 118 C34 86, 38 46, 50 28 C58 14, 76 16, 82 32 C88 52, 88 88, 86 118 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="33" y="42" width="10" height="18" rx="5" fill="#ec4899" stroke="#1f2937" stroke-width="2.8"/>
+                  <rect x="81" y="42" width="10" height="18" rx="5" fill="#ec4899" stroke="#1f2937" stroke-width="2.8"/>
+                  <circle cx="56" cy="48" r="3" fill="#1f2937"/>
+                  <circle cx="72" cy="48" r="3" fill="#1f2937"/>
+                  <path d="M58 61 Q64 68 70 61" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="49" cy="58" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <ellipse cx="78" cy="58" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <path d="M38 84 C26 90, 22 80, 24 72" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M85 84 C100 78, 104 66, 98 56" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="team-name" contenteditable="true" spellcheck="false" data-i18n="m2Name">សមាជិកទី ២</div>
+              <div class="team-role" data-i18n="m2Role">អ្នកវិភាគ Funnel &amp; Insight</div>
+              <p class="team-desc" data-i18n="m2Desc">Funnel ប្រសិទ្ធភាព, SMART និងការវិភាគទិន្នន័យជំហាន ២។</p>
+            </article>
+
+            <!-- Member 3: Cap -->
+            <article class="sketch-card shadow-yellow team-card pop-in pop-d2">
+              <div class="tape yellow" aria-hidden="true"></div>
+              <div class="flork-wrap" title="Click me!">
+                <div class="speech-bubble yellow">RFM!</div>
+                <svg width="94" height="98" viewBox="0 0 118 122" fill="none">
+                  <path d="M36 118 C34 86, 38 46, 50 28 C58 14, 76 16, 82 32 C88 52, 88 88, 86 118 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M44 33 C46 17, 78 17, 82 33 Z" fill="#3b4cca" stroke="#1f2937" stroke-width="3"/>
+                  <path d="M42 33 L95 31" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="56" cy="49" r="3" fill="#1f2937"/>
+                  <circle cx="72" cy="49" r="3" fill="#1f2937"/>
+                  <path d="M58 62 Q64 67 71 61" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="49" cy="58" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <ellipse cx="78" cy="58" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <path d="M38 86 C26 78, 22 68, 26 60" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M85 86 C99 82, 104 72, 100 62" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="team-name" contenteditable="true" spellcheck="false" data-i18n="m3Name">សមាជិកទី ៣</div>
+              <div class="team-role" data-i18n="m3Role">អ្នកជំនាញគោលដៅអតិថិជន</div>
+              <p class="team-desc" data-i18n="m3Desc">អថេរកំណត់គោលដៅទាំង ៦, RFM និងប៉ុស្តិ៍ផ្សព្វផ្សាយជំហាន ៣។</p>
+            </article>
+
+            <!-- Member 4: Crown -->
+            <article class="sketch-card shadow-pink team-card is-pink-role pop-in pop-d3">
+              <div class="tape blue" aria-hidden="true"></div>
+              <div class="flork-wrap" title="Click me!">
+                <div class="speech-bubble blue">MATRIX!</div>
+                <svg width="94" height="98" viewBox="0 0 118 122" fill="none">
+                  <path d="M36 118 C34 86, 38 46, 50 28 C58 14, 76 16, 82 32 C88 52, 88 88, 86 118 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M51 24 L49 11 L58 18 L64 8 L70 18 L79 11 L77 24 Z" fill="#facc15" stroke="#1f2937" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path d="M51 48 Q56 42 61 48" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M68 48 Q73 42 78 48" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M58 61 Q65 69 72 61" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="49" cy="57" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.7"/>
+                  <ellipse cx="79" cy="57" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.7"/>
+                  <path d="M38 86 C25 84, 22 72, 26 62" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M85 86 C98 84, 102 72, 98 62" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="team-name" contenteditable="true" spellcheck="false" data-i18n="m4Name">សមាជិកទី ៤</div>
+              <div class="team-role" data-i18n="m4Role">ប្រធានមាតិកា &amp; ច្នៃប្រឌិត</div>
+              <p class="team-desc" data-i18n="m4Desc">Big Idea, ការផ្តល់ជូន CTA និងតារាងមាតិកាជំហាន ៤។</p>
+            </article>
+
+            <!-- Member 5: Star Beret + Bowtie -->
+            <article class="sketch-card shadow-blue team-card pop-in pop-d4">
+              <div class="tape pink" aria-hidden="true"></div>
+              <div class="flork-wrap" title="Click me!">
+                <div class="speech-bubble yellow">CASE PRO!</div>
+                <svg width="94" height="98" viewBox="0 0 118 122" fill="none">
+                  <path d="M36 118 C34 86, 38 46, 50 28 C58 14, 76 16, 82 32 C88 52, 88 88, 86 118 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Cute beret + star -->
+                  <path d="M40 28 C44 10, 82 10, 86 28 Z" fill="#ec4899" stroke="#1f2937" stroke-width="3"/>
+                  <circle cx="64" cy="12" r="4" fill="#facc15" stroke="#1f2937" stroke-width="2.2"/>
+                  <circle cx="56" cy="48" r="3" fill="#1f2937"/>
+                  <circle cx="72" cy="48" r="3" fill="#1f2937"/>
+                  <path d="M58 61 Q64 68 70 61" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="49" cy="58" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <ellipse cx="78" cy="58" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                  <!-- Bowtie -->
+                  <path d="M53 84 L64 89 L53 94 Z M75 84 L64 89 L75 94 Z" fill="#3b4cca" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="64" cy="89" r="3" fill="#facc15" stroke="#1f2937" stroke-width="2"/>
+                  <path d="M38 86 C25 82, 22 70, 27 60" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M85 86 C98 80, 102 68, 97 58" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="team-name" contenteditable="true" spellcheck="false" data-i18n="m5Name">សមាជិកទី ៥</div>
+              <div class="team-role" data-i18n="m5Role">អ្នកគ្រប់គ្រងថវិកា &amp; ករណីសិក្សា</div>
+              <p class="team-desc" data-i18n="m5Desc">ថវិកា Direct/Brand ជំហាន ៥, ប្រតិទិន ៦ និងករណី Facebook។</p>
+            </article>
+          </div>
+
+          <div class="team-edit-tip pop-in pop-d4">
+            <span aria-hidden="true">✏️</span>
+            <span data-i18n="s2Tip">គន្លឹះ៖ ចុចលើឈ្មោះសមាជិកណាមួយខាងលើដើម្បីកែប្រែឈ្មោះផ្ទាល់មុនពេលធ្វើបទបង្ហាញ!</span>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 3: 6-STEP CAMPAIGN PLANNING ROADMAP (PDF Slide 2)
+             ===================================================== -->
+        <section class="slide" data-slide="3" aria-label="Slide 3: 6-Step Campaign Planning Roadmap">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s3Title">ជំហានទាំង ៦ នៃផែនការយុទ្ធនាការ</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="heading-right-group">
+              <div class="flork-wrap flork-float" title="Click me!" style="margin-top:-6px;">
+                <svg width="64" height="58" viewBox="0 0 90 80" fill="none">
+                  <path d="M26 76 C24 54, 28 28, 38 16 C46 8, 60 10, 64 20 C68 34, 68 56, 66 76 Z" fill="#ffffff" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="42" cy="30" r="2.8" fill="#1f2937"/>
+                  <circle cx="54" cy="30" r="2.8" fill="#1f2937"/>
+                  <path d="M43 40 Q48 45 53 40" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="37" cy="37" rx="3.5" ry="2.2" fill="#f472b6" opacity="0.7"/>
+                  <ellipse cx="59" cy="37" rx="3.5" ry="2.2" fill="#f472b6" opacity="0.7"/>
+                  <path d="M28 54 C16 48, 14 38, 18 30" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M65 54 C76 48, 78 38, 74 30" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="slide-tag" data-i18n="s3Tag">ផែនទីបង្ហាញផ្លូវ</div>
+            </div>
+          </div>
+
+          <div class="roadmap-wrap">
+            <div class="roadmap-row">
+              <article class="sketch-card shadow-blue roadmap-card pop-in pop-d1">
+                <div class="step-badge blue">01</div>
+                <h3 data-i18n="st1Title">១. កំណត់គោលដៅ និងតាមដាន</h3>
+                <p data-i18n="st1Desc">កំណត់សូចនាករ SMART (Reach, Conversion, CPC, CPA, ROI/ROAS &amp; LTV)។</p>
+              </article>
+
+              <article class="sketch-card shadow-blue roadmap-card pop-in pop-d2">
+                <div class="step-badge blue">02</div>
+                <h3 data-i18n="st2Title">២. ការវិភាគទិន្នន័យយុទ្ធនាការ</h3>
+                <p data-i18n="st2Desc">សិក្សាអតិថិជន ឥរិយាបថទិញ/ស្វែងរក គំរូ eBusiness និងគូប្រកួត។</p>
+              </article>
+
+              <article class="sketch-card shadow-blue roadmap-card pop-in pop-d3">
+                <div class="step-badge blue">03</div>
+                <h3 data-i18n="st3Title">៣. ការបែងចែក និងកំណត់គោលដៅ</h3>
+                <p data-i18n="st3Desc">បែងចែកអតិថិជនតាមទំនាក់ទំនង ប្រជាសាស្ត្រ វដ្តជីវិត តម្លៃ RFM និងចិត្តសាស្ត្រ។</p>
+              </article>
+            </div>
+
+            <div class="roadmap-divider" aria-hidden="true"></div>
+
+            <div class="roadmap-row">
+              <article class="sketch-card shadow-pink roadmap-card pop-in pop-d2">
+                <div class="step-badge pink">04</div>
+                <h3 data-i18n="st4Title">៤. គំនិតធំ ការផ្តល់ជូន និងមាតិកា</h3>
+                <p data-i18n="st4Desc">បង្កើត Big Idea សារ CTA និងតារាងមាតិកា (Entertain, Inspire, Educate, Convince)។</p>
+              </article>
+
+              <article class="sketch-card shadow-pink roadmap-card pop-in pop-d3">
+                <div class="step-badge pink">05</div>
+                <h3 data-i18n="st5Title">៥. ថវិកា និងប្រព័ន្ធផ្សព្វផ្សាយ</h3>
+                <p data-i18n="st5Desc">បែងចែកថវិកា Direct Response ទល់ Brand Building លើ PPC, Display និង Affiliates។</p>
+              </article>
+
+              <article class="sketch-card shadow-pink roadmap-card pop-in pop-d4">
+                <div class="step-badge pink">06</div>
+                <h3 data-i18n="st6Title">៦. ការរួមបញ្ចូល និងកាលវិភាគ</h3>
+                <p data-i18n="st6Desc">រៀបចំប្រតិទិន ១២ ខែ និងវាស់វែង Multi-Touch Attribution គ្រប់ប៉ុស្តិ៍។</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 4: DIGITAL VS TRADITIONAL MEDIA (PDF Slide 3)
+             ===================================================== -->
+        <section class="slide" data-slide="4" aria-label="Slide 4: Digital vs Traditional Media">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s4Title">ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល ទល់ បុរាណ</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#3b4cca" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s4Tag">Push ទល់ Pull</div>
+          </div>
+
+          <div class="compare-grid">
+            <!-- Left: Traditional Media (Push) -->
+            <article class="sketch-card shadow-pink compare-card is-push pop-in pop-d1">
+              <div class="compare-head">
+                <div class="icon-badge pink" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect x="3" y="6" width="22" height="15" rx="3" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+                    <path d="M9 24 L19 24 M14 21 L14 24" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="pushTitle">ប្រព័ន្ធផ្សព្វផ្សាយបុរាណ (Push)</h3>
+              </div>
+              <ul class="compare-list">
+                <li data-i18n="push1">ការផ្សព្វផ្សាយពីមួយទៅច្រើន (One-to-many) តាមទូរទស្សន៍ វិទ្យុ និងបោះពុម្ព។</li>
+                <li data-i18n="push2">ទស្សនិកជនទទួលព័ត៌មានដោយអកម្ម (Lean-back passive audience)។</li>
+                <li data-i18n="push3">ការទំនាក់ទំនងឯកតោភាគី (One-way monologue) គ្មានការសន្ទនាផ្ទាល់។</li>
+                <li data-i18n="push4">មតិត្រឡប់យឺត និងពិបាកវាស់វែងឥទ្ធិពលជាក់លាក់ភ្លាមៗ។</li>
+              </ul>
+            </article>
+
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-vs-badge">VS</div>
+            </div>
+
+            <!-- Right: Digital Media (Pull) -->
+            <article class="sketch-card shadow-blue compare-card pop-in pop-d2">
+              <div class="compare-head">
+                <div class="icon-badge blue" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="10" fill="#ffffff" stroke="#3b4cca" stroke-width="2.5"/>
+                    <ellipse cx="14" cy="14" rx="4.5" ry="10" stroke="#3b4cca" stroke-width="2"/>
+                    <path d="M4 14 L24 14 M6 9 L22 9 M6 19 L22 19" stroke="#3b4cca" stroke-width="1.8"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="pullTitle">ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល (Pull)</h3>
+              </div>
+              <ul class="compare-list">
+                <li data-i18n="pull1">ការសន្ទនាអន្តរកម្មពីមួយទៅមួយ និងច្រើនទៅច្រើន (1-to-1 &amp; many-to-many)។</li>
+                <li data-i18n="pull2">អ្នកប្រើប្រាស់ចូលរួមសកម្ម (Lean-forward) ស្វែងរក និងចុចតំណ។</li>
+                <li data-i18n="pull3">មានទិន្នន័យត្រឡប់ភ្លាមៗតាមគំរូ Schramm (Web Analytics Feedback)។</li>
+                <li data-i18n="pull4">កែសម្រួលពេលវេលា សារ និងគោលដៅយុទ្ធនាការបានរហ័ស។</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="sketch-card shadow-yellow compare-bottom-flork pop-in pop-d4">
+            <div class="flork-wrap flork-float-alt" title="Click me!">
+              <svg width="76" height="62" viewBox="0 0 110 90" fill="none">
+                <path d="M32 86 C30 62, 34 32, 46 18 C54 8, 70 10, 74 22 C78 38, 78 62, 76 86 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <path d="M46 32 Q50 26 54 32" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                <path d="M60 32 Q64 26 68 32" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                <path d="M49 43 Q57 52 65 43 Z" fill="#f472b6" stroke="#1f2937" stroke-width="2.5"/>
+                <ellipse cx="42" cy="40" rx="4" ry="2.4" fill="#f472b6" opacity="0.7"/>
+                <ellipse cx="70" cy="40" rx="4" ry="2.4" fill="#f472b6" opacity="0.7"/>
+                <path d="M34 58 C20 52, 16 40, 22 30" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M75 58 C88 52, 92 40, 86 30" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong style="font-family:var(--font-display); color:var(--blue);" data-i18n="schrammHead">គំរូទំនាក់ទំនង Schramm (1955) លើអ៊ីនធឺណិត៖</strong>
+              <span data-i18n="schrammBody">Source (Website) → Message (Content/Email) → Receiver (Browser) ជាមួយ Web Analytics Feedback ដើម្បីកាត់បន្ថយ Noise!</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 5: STEP 1 MEASUREMENT LADDER (PDF Slide 4)
+             ===================================================== -->
+        <section class="slide" data-slide="5" aria-label="Slide 5: Step 1 Goal Setting Ladder">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s5Title">ជំហានទី ១៖ ជណ្ដើរវាស់វែងគោលដៅ</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s5Tag">កម្រិត ០ → កម្រិត ៦</div>
+          </div>
+
+          <div class="ladder-layout">
+            <div class="ladder-list pop-in pop-d2" id="ladder-list"></div>
+
+            <div class="ladder-side pop-in pop-d3">
+              <div class="sketch-card shadow-blue ladder-detail-card">
+                <h3 id="ladder-detail-title">កម្រិត ៦ · Lifetime Value</h3>
+                <p id="ladder-detail-body">វាស់វែងតម្លៃសរុបដែលអតិថិជនម្នាក់ផ្តល់ជូនអាជីវកម្មក្នុងរយៈពេលវែង។</p>
+              </div>
+
+              <div class="flork-wrap flork-float" title="Click me!">
+                <div class="speech-bubble yellow">CLIMB UP!</div>
+                <svg width="160" height="145" viewBox="0 0 160 145" fill="none">
+                  <line x1="12" y1="68" x2="62" y2="88" stroke="#ec4899" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="12" cy="68" r="5.5" fill="#facc15" stroke="#1f2937" stroke-width="2.5"/>
+                  <path d="M64 140 C60 104, 64 60, 78 36 C88 20, 108 22, 114 40 C122 64, 122 104, 120 140 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4.2" stroke-linecap="round"/>
+                  <circle cx="85" cy="56" r="3.5" fill="#1f2937"/>
+                  <circle cx="102" cy="56" r="3.5" fill="#1f2937"/>
+                  <path d="M87 70 Q94 78 101 70" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                  <ellipse cx="78" cy="65" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                  <ellipse cx="109" cy="65" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                  <path d="M66 92 L50 84" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M118 92 C134 86, 140 72, 134 60" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 6: STEP 1 AD FUNNEL & SMART GOALS (PDF Slide 5)
+             ===================================================== -->
+        <section class="slide" data-slide="6" aria-label="Slide 6: Ad Effectiveness Funnel and SMART Goals">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s6Title">ជំហានទី ១៖ ប្រសិទ្ធភាពការផ្សាយ និង SMART</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#3b4cca" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s6Tag">គំរូយុទ្ធនាការ £700k</div>
+          </div>
+
+          <div class="funnel-row">
+            <article class="sketch-card shadow-blue funnel-card pop-in pop-d1">
+              <div class="funnel-num blue">21.7M</div>
+              <div class="funnel-title" data-i18n="fn1Title">ការមើលឃើញ (Reach)</div>
+              <div class="funnel-sub" data-i18n="fn1Sub">CTR 0.23% · CPM £32.26</div>
+            </article>
+
+            <div class="funnel-arrow pop-in pop-d1" aria-hidden="true">→</div>
+
+            <article class="sketch-card shadow-blue funnel-card pop-in pop-d2">
+              <div class="funnel-num blue">50,000</div>
+              <div class="funnel-title" data-i18n="fn2Title">ចូលគេហទំព័រ (Visits)</div>
+              <div class="funnel-sub" data-i18n="fn2Sub">CPC £14.00</div>
+            </article>
+
+            <div class="funnel-arrow pop-in pop-d2" aria-hidden="true">→</div>
+
+            <article class="sketch-card shadow-pink funnel-card pop-in pop-d3">
+              <div class="funnel-num pink">16,700</div>
+              <div class="funnel-title" data-i18n="fn3Title">ឱកាសលក់ (Leads)</div>
+              <div class="funnel-sub" data-i18n="fn3Sub">បំប្លែង 33.4% · CPO £41.92</div>
+            </article>
+
+            <div class="funnel-arrow pop-in pop-d3" aria-hidden="true">→</div>
+
+            <article class="sketch-card shadow-pink funnel-card pop-in pop-d4">
+              <div class="funnel-num pink">1,770</div>
+              <div class="funnel-title" data-i18n="fn4Title">ការលក់សម្រេច (Sales)</div>
+              <div class="funnel-sub" data-i18n="fn4Sub">CPS £395.58 · 10.6%</div>
+            </article>
+          </div>
+
+          <div class="sketch-card shadow-yellow smart-banner pop-in pop-d4">
+            <div class="tape blue" aria-hidden="true"></div>
+            <div class="smart-banner-body">
+              <div class="smart-banner-top">
+                <span class="smart-pill">SMART Goals</span>
+                <span class="budget-pill" data-i18n="smartBudget">ថ្លៃដើមផ្សព្វផ្សាយ៖ £700,000</span>
+              </div>
+              <p data-i18n="smartDesc">
+                <strong>Specific, Measurable, Actionable, Relevant, Time-related</strong> — ឧទាហរណ៍៖ បង្កើនការលក់ ២០%, បង្កើនចំណាយជាមធ្យមពី E3 ទៅ E4 និងកាត់បន្ថយការហៅទូរស័ព្ទ ១៥%។
+              </p>
+            </div>
+
+            <div class="flork-wrap flork-float-alt" title="Click me!">
+              <div class="speech-bubble blue">SMART!</div>
+              <svg width="102" height="92" viewBox="0 0 118 106" fill="none">
+                <path d="M40 102 C38 76, 40 44, 52 28 C60 16, 76 18, 82 32 C88 50, 88 78, 86 102 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="58" cy="44" r="3" fill="#1f2937"/>
+                <circle cx="72" cy="44" r="3" fill="#1f2937"/>
+                <path d="M58 55 Q65 63 72 55 Z" fill="#f472b6" stroke="#1f2937" stroke-width="2.5"/>
+                <ellipse cx="51" cy="52" rx="4" ry="2.5" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="79" cy="52" rx="4" ry="2.5" fill="#f472b6" opacity="0.65"/>
+                <path d="M42 74 C28 70, 22 58, 26 48" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M84 74 C98 76, 104 66, 100 58" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Funnel icon -->
+                <path d="M12 28 L36 28 L27 42 L27 52 L21 52 L21 42 Z" fill="#facc15" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 7: STEP 2 CAMPAIGN INSIGHT (PDF Slide 6)
+             ===================================================== -->
+        <section class="slide" data-slide="7" aria-label="Slide 7: Step 2 Campaign Insight">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s7Title">ជំហានទី ២៖ ការវិភាគទិន្នន័យយុទ្ធនាការ</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s7Tag">Customer &amp; Competitor Insight</div>
+          </div>
+
+          <div class="insight-cards-3">
+            <!-- Card 1: People -->
+            <article class="sketch-card shadow-blue insight-card pop-in pop-d1">
+              <div class="tape blue" aria-hidden="true"></div>
+              <div class="icon-badge blue" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <circle cx="10" cy="10" r="4" fill="#ffffff" stroke="#3b4cca" stroke-width="2.3"/>
+                  <circle cx="19" cy="11" r="3.2" fill="#ffffff" stroke="#3b4cca" stroke-width="2.3"/>
+                  <path d="M4 23 C4 18, 16 18, 16 23" fill="#ffffff" stroke="#3b4cca" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M15 23 C15 19, 24 19, 24 23" stroke="#3b4cca" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="in1Title">ទស្សនិកជន និងឥរិយាបថទិញ</h3>
+              <p data-i18n="in1Desc">វិភាគទស្សនិកជនគេហទំព័រ (Site audience) និងរបៀបដែលអតិថិជនសម្រេចចិត្តទិញតាមអនឡាញ។</p>
+            </article>
+
+            <!-- Card 2: Search / Analytics -->
+            <article class="sketch-card shadow-pink insight-card pop-in pop-d2">
+              <div class="tape pink" aria-hidden="true"></div>
+              <div class="icon-badge pink" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <circle cx="12" cy="12" r="7" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+                  <path d="M17 17 L23 23" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M9 14 L9 11 M12 14 L12 9 M15 14 L15 12" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="in2Title">ការប្រើប្រាស់ប្រព័ន្ធផ្សព្វផ្សាយ</h3>
+              <p data-i18n="in2Desc">តាមដានទម្លាប់ប្រើប្រព័ន្ធផ្សព្វផ្សាយ (Media consumption) និងពាក្យគន្លឹះស្វែងរក (Search behaviour)។</p>
+            </article>
+
+            <!-- Card 3: Competitor Chess Knight -->
+            <article class="sketch-card shadow-yellow insight-card pop-in pop-d3">
+              <div class="tape yellow" aria-hidden="true"></div>
+              <div class="icon-badge yellow" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M8 23 L20 23 L19 19 C19 15, 16 14, 15 12 C18 12, 20 10, 19 7 C17 5, 13 5, 11 7 L8 10 L11 12 L10 17 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2.3" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="in3Title">សកម្មភាព និងលទ្ធផលគូប្រកួត</h3>
+              <p data-i18n="in3Desc">សង្កេតយុទ្ធនាការគូប្រកួត (Competitor activity) និងប្រសិទ្ធភាពរបស់ពួកគេលើទីផ្សារ។</p>
+            </article>
+          </div>
+
+          <div class="sketch-card shadow-blue ebiz-strip pop-in pop-d4">
+            <div>
+              <strong style="font-family:var(--font-display); font-size:17px; color:var(--blue);" data-i18n="ebizTitle">គំរូអាជីវកម្មអេឡិចត្រូនិកទាំង ៧ (7 eBusiness Models)</strong>
+              <div class="ebiz-pills">
+                <span class="ebiz-chip">1. B2C</span>
+                <span class="ebiz-chip">2. B2B</span>
+                <span class="ebiz-chip">3. C2C</span>
+                <span class="ebiz-chip">4. C2B</span>
+                <span class="ebiz-chip">5. B2G</span>
+                <span class="ebiz-chip">6. Subscription</span>
+                <span class="ebiz-chip">7. Platform</span>
+              </div>
+            </div>
+
+            <div class="flork-wrap flork-float" title="Click me!">
+              <div class="speech-bubble pink">INSIGHTS!</div>
+              <svg width="102" height="86" viewBox="0 0 118 102" fill="none">
+                <path d="M40 98 C38 72, 40 42, 52 26 C60 14, 76 16, 82 30 C88 48, 88 74, 86 98 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="58" cy="42" r="3" fill="#1f2937"/>
+                <circle cx="72" cy="42" r="3" fill="#1f2937"/>
+                <path d="M59 54 Q65 60 71 54" stroke="#1f2937" stroke-width="2.8" stroke-linecap="round"/>
+                <ellipse cx="51" cy="50" rx="4" ry="2.4" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="79" cy="50" rx="4" ry="2.4" fill="#f472b6" opacity="0.65"/>
+                <path d="M42 70 C28 66, 24 54, 28 44" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Magnifying glass -->
+                <circle cx="20" cy="36" r="10" fill="#fef9c3" stroke="#1f2937" stroke-width="2.8"/>
+                <path d="M27 43 L34 50" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M84 72 C96 74, 102 64, 98 56" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 8: STEP 3 SEGMENTATION TABLE (PDF Slide 7)
+             ===================================================== -->
+        <section class="slide" data-slide="8" aria-label="Slide 8: Step 3 Segmentation and Targeting">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s8Title">ជំហានទី ៣៖ ការបែងចែក និងកំណត់គោលដៅ</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#3b4cca" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s8Tag">៦ អថេរកំណត់គោលដៅ</div>
+          </div>
+
+          <div class="seg-layout">
+            <div class="sketch-card shadow-blue seg-table-card pop-in pop-d2">
+              <table class="seg-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thAttr">អថេរកំណត់គោលដៅ</th>
+                    <th data-i18n="thEx">ឧទាហរណ៍ និងលក្ខណៈអនឡាញ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="seg-attr-name" data-i18n="r1Name">១. ទំនាក់ទំនង</td>
+                    <td data-i18n="r1Desc">ទំនាក់ទំនងថ្មី (Prospects), អតិថិជនបច្ចុប្បន្ន និងអតិថិជនឈប់ប្រើ (Lapsed)។</td>
+                  </tr>
+                  <tr>
+                    <td class="seg-attr-name" data-i18n="r2Name">២. ប្រជាសាស្ត្រ (Demographic)</td>
+                    <td data-i18n="r2Desc">B2C (អាយុ ភេទ ទីតាំង) និង B2B (ទំហំក្រុមហ៊ុន ឧស្សាហកម្ម តួនាទី)។</td>
+                  </tr>
+                  <tr>
+                    <td class="seg-attr-name" data-i18n="r3Name">៣. វដ្តជីវិតអតិថិជន</td>
+                    <td data-i18n="r3Desc">ពេលវេលាចុះឈ្មោះ ចំនួនការទិញ សកម្ម/អសកម្ម (ឧ. ធនាគារ First Direct)។</td>
+                  </tr>
+                  <tr>
+                    <td class="seg-attr-name" data-i18n="r4Name">៤. តម្លៃអតិថិជន (Value)</td>
+                    <td data-i18n="r4Desc">អតិថិជន LTV ខ្ពស់ទាក់ទងផ្ទាល់ · អតិថិជនទូទៅប្រើប៉ុស្តិ៍ឌីជីថលចំណេញថ្លៃ។</td>
+                  </tr>
+                  <tr>
+                    <td class="seg-attr-name" data-i18n="r5Name">៥. ឥរិយាបថ (Behaviour)</td>
+                    <td><span data-i18n="r5Desc">ការស្វែងរក ការចុចតំណ ការទិញមុនៗ និងការវិភាគ</span> <span class="rfm-badge">RFM</span></td>
+                  </tr>
+                  <tr>
+                    <td class="seg-attr-name" data-i18n="r6Name">៦. ចិត្តសាស្ត្រ (Psychographic)</td>
+                    <td data-i18n="r6Desc">Early adopter, ស្មោះត្រង់នឹងម៉ាក, ការគិតពីហានិភ័យ និងតម្លៃ។</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="seg-side pop-in pop-d3">
+              <div class="sketch-card shadow-pink channel-pills-box">
+                <h4 data-i18n="tgtChanTitle">ប៉ុស្តិ៍កំណត់គោលដៅទាំង ៤</h4>
+                <div class="channel-chip-list">
+                  <span class="channel-chip">1. Search</span>
+                  <span class="channel-chip">2. Display</span>
+                  <span class="channel-chip">3. Social Media</span>
+                  <span class="channel-chip">4. Affiliate</span>
+                </div>
+              </div>
+
+              <div class="flork-wrap flork-float-alt" title="Click me!">
+                <div class="speech-bubble yellow">ON TARGET!</div>
+                <svg width="150" height="145" viewBox="0 0 150 145" fill="none">
+                  <path d="M46 140 C42 104, 46 60, 60 36 C70 20, 90 22, 96 40 C104 64, 104 104, 102 140 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4.2" stroke-linecap="round"/>
+                  <circle cx="67" cy="56" r="3.5" fill="#1f2937"/>
+                  <circle cx="84" cy="56" r="3.5" fill="#1f2937"/>
+                  <path d="M69 70 Q76 77 83 70" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                  <ellipse cx="60" cy="65" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                  <ellipse cx="91" cy="65" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                  <path d="M48 92 C32 88, 26 74, 30 62" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M100 92 C116 86, 122 72, 118 60" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Target held on right -->
+                  <circle cx="122" cy="50" r="18" fill="#fce7f3" stroke="#1f2937" stroke-width="3"/>
+                  <circle cx="122" cy="50" r="11" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+                  <circle cx="122" cy="50" r="4.5" fill="#3b4cca"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 9: STEP 4 CONTENT MARKETING MATRIX (PDF Slide 8)
+             ===================================================== -->
+        <section class="slide" data-slide="9" aria-label="Slide 9: Step 4 Content Marketing Matrix">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s9Title">ជំហានទី ៤៖ ការអភិវឌ្ឍសារ និងមាតិកា</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s9Tag">Content Marketing Matrix</div>
+          </div>
+
+          <div class="content-layout">
+            <div class="sketch-card shadow-blue matrix-shell pop-in pop-d2">
+              <div class="matrix-axis-top">
+                <span data-i18n="mxLeft">Awareness (ការស្គាល់)</span>
+                <span>━━━━━━━━━━➜</span>
+                <span data-i18n="mxRight">Purchase (ការទិញ)</span>
+              </div>
+
+              <div class="matrix-grid-2x2">
+                <div class="matrix-quad q-entertain">
+                  <h4 data-i18n="q1Title">កម្សាន្ត (Entertain)</h4>
+                  <p data-i18n="q1Desc">Virals, Quizzes, Branded Videos, Games &amp; Competitions (Emotional · Awareness)</p>
+                </div>
+
+                <div class="matrix-quad q-inspire">
+                  <h4 data-i18n="q2Title">បំផុសគំនិត (Inspire)</h4>
+                  <p data-i18n="q2Desc">Celebrity Endorsements, Community Forums &amp; Reviews (Emotional · Purchase)</p>
+                </div>
+
+                <div class="matrix-quad q-educate">
+                  <h4 data-i18n="q3Title">អប់រំ (Educate)</h4>
+                  <p data-i18n="q3Desc">Articles, Infographics, Guides, Ebooks &amp; Trend Reports (Rational · Awareness)</p>
+                </div>
+
+                <div class="matrix-quad q-convince">
+                  <h4 data-i18n="q4Title">បញ្ចុះបញ្ចូល (Convince)</h4>
+                  <p data-i18n="q4Desc">Case Studies, Interactive Demos, Checklists &amp; Price Guides (Rational · Purchase)</p>
+                </div>
+              </div>
+
+              <div class="matrix-axis-bottom" data-i18n="mxVertical">
+                ↕ Emotional (អារម្មណ៍) · · · Rational (ហេតុផល)
+              </div>
+            </div>
+
+            <div class="cta-col">
+              <div class="sketch-card shadow-pink cta-box pop-in pop-d3">
+                <h3 data-i18n="ctaTitle">គំនិតធំ &amp; សារជំរុញសកម្មភាព (Offers &amp; CTA)</h3>
+                <ul>
+                  <li data-i18n="cta1">ប្រើប័ណ្ណបញ្ចុះតម្លៃ (Coupon) ឬទិញឥឡូវដើម្បីទទួលការបញ្ចុះតម្លៃ។</li>
+                  <li data-i18n="cta2">ទាញយកការសាកល្បងឥតគិតថ្លៃ (Free trial / Beta)។</li>
+                  <li data-i18n="cta3">ចុះឈ្មោះទទួលព្រឹត្តិបត្រ (Newsletter) និងចែករំលែកទៅមិត្តភក្តិ។</li>
+                  <li data-i18n="cta4">ចុចតំណភ្ជាប់ ឬទាក់ទងមកលេខទូរស័ព្ទភ្លាមៗ។</li>
+                </ul>
+              </div>
+
+              <div style="display:flex; justify-content:center;" class="pop-in pop-d4">
+                <div class="flork-wrap flork-float-alt" title="Click me!">
+                  <div class="speech-bubble yellow">BIG IDEA!</div>
+                  <svg width="142" height="124" viewBox="0 0 190 165" fill="none">
+                    <circle cx="146" cy="40" r="16" fill="#fef9c3" stroke="#1f2937" stroke-width="3"/>
+                    <path d="M140 55 L152 55 M141 60 L151 60" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M146 16 L146 8 M166 30 L174 26 M166 48 L174 52 M126 30 L118 26" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M56 160 C52 120, 56 76, 74 48 C88 26, 118 28, 130 52 C142 78, 142 120, 138 160 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="88" cy="72" r="4.2" fill="#1f2937"/>
+                    <circle cx="114" cy="72" r="4.2" fill="#1f2937"/>
+                    <path d="M88 88 Q101 102 114 88 Z" fill="#f472b6" stroke="#1f2937" stroke-width="3"/>
+                    <ellipse cx="78" cy="85" rx="6" ry="3.5" fill="#f472b6" opacity="0.7"/>
+                    <ellipse cx="123" cy="85" rx="6" ry="3.5" fill="#f472b6" opacity="0.7"/>
+                    <path d="M58 112 C34 100, 30 82, 38 68" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M134 108 C154 96, 154 74, 146 60" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 10: STEP 5 BUDGETING & MEDIA MIX (PDF Slide 9)
+             ===================================================== -->
+        <section class="slide" data-slide="10" aria-label="Slide 10: Step 5 Budgeting and Digital Media Mix">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s10Title">ជំហានទី ៥៖ ការរៀបចំថវិកា និងប្រព័ន្ធផ្សព្វផ្សាយ</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#3b4cca" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s10Tag">Direct Response ទល់ Brand</div>
+          </div>
+
+          <div class="budget-grid">
+            <div class="sketch-card shadow-blue chart-panel pop-in pop-d2">
+              <div class="chart-header">
+                <div class="chart-title" id="chart-title" data-i18n="chartTitleMix">ការបែងចែកថវិកាតាមគោលដៅ (£50k – £500k)</div>
+                <div class="chart-toggle-group" role="group" aria-label="Budget Chart Mode">
+                  <button type="button" class="chart-mode-btn is-active" id="mode-mix" data-i18n="btnMix">ថវិកា Direct/Brand</button>
+                  <button type="button" class="chart-mode-btn" id="mode-roi" data-i18n="btnRoi">ROI £100k %</button>
+                </div>
+              </div>
+
+              <div id="chart-legend" class="chart-legend">
+                <span class="legend-item"><span class="legend-dot blue"></span><span data-i18n="lgPpc">ស្វែងរកបង់ប្រាក់ (PPC)</span></span>
+                <span class="legend-item"><span class="legend-dot pink"></span><span data-i18n="lgDisplay">បដាបង្ហាញ (Display)</span></span>
+                <span class="legend-item"><span class="legend-dot yellow"></span><span data-i18n="lgAff">ដៃគូផ្សព្វផ្សាយ (Affiliates)</span></span>
+              </div>
+
+              <div id="chart-body"></div>
+
+              <div class="chart-detail-callout" id="chart-detail-callout">
+                <span aria-hidden="true">👉</span>
+                <span id="chart-detail-text">ចុច ឬដាក់កណ្ដុរលើជួរនីមួយៗដើម្បីមើលព័ត៌មានលម្អិត!</span>
+              </div>
+            </div>
+
+            <div class="budget-side">
+              <div class="sketch-card shadow-pink budget-note pop-in pop-d3">
+                <strong data-i18n="b1Head">Direct Response (£50k–£500k):</strong>
+                <span data-i18n="b1Body">ចាប់ផ្តើមពី PPC 60% &amp; Affiliates 30% សម្រាប់សាកល្បង ២–៤ សប្តាហ៍ រួចពង្រីក Display ដល់ 40% ក្នុង ១២ ខែ។</span>
+              </div>
+
+              <div class="sketch-card shadow-yellow budget-note pop-in pop-d3">
+                <strong data-i18n="b2Head">Brand Building (£50k–£500k):</strong>
+                <span data-i18n="b2Body">ផ្តោតលើ Display 80% នៅកម្រិត £50k និងបន្ថែម PPC 40% + Partnerships នៅកម្រិត £500k។</span>
+              </div>
+
+              <div style="display:flex; justify-content:center;" class="pop-in pop-d4">
+                <div class="flork-wrap flork-float" title="Click me!">
+                  <div class="speech-bubble blue">SMART MIX!</div>
+                  <svg width="146" height="106" viewBox="0 0 160 118" fill="none">
+                    <line x1="8" y1="68" x2="66" y2="82" stroke="#ec4899" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="8" cy="68" r="5" fill="#facc15" stroke="#1f2937" stroke-width="2.5"/>
+                    <path d="M68 114 C65 86, 68 48, 82 28 C92 14, 112 16, 118 32 C125 54, 125 88, 122 114 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="88" cy="46" r="3.2" fill="#1f2937"/>
+                    <circle cx="105" cy="46" r="3.2" fill="#1f2937"/>
+                    <path d="M90 59 Q97 66 104 59" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="81" cy="55" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                    <ellipse cx="111" cy="55" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                    <path d="M70 82 L54 78" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M122 82 C136 86, 142 76, 138 66" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 11: STEP 6 SCHEDULE & ATTRIBUTION (PDF Slide 10)
+             ===================================================== -->
+        <section class="slide" data-slide="11" aria-label="Slide 11: Step 6 Integrated Schedule and Attribution">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s11Title">ជំហានទី ៦៖ កាលវិភាគរួម ១២ ខែ &amp; Attribution</h2>
+              <svg class="underline-svg" viewBox="0 0 320 12" fill="none">
+                <path d="M4 8 C75 2, 180 12, 305 5" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s11Tag">មករា – ធ្នូ (Jan – Dec)</div>
+          </div>
+
+          <div class="schedule-grid">
+            <div class="sketch-card shadow-pink timeline-card pop-in pop-d2">
+              <div class="tape pink" aria-hidden="true"></div>
+              <div class="timeline-phase">
+                <span class="phase-dot blue" aria-hidden="true"></span>
+                <div>
+                  <h4 data-i18n="ph1Title">មករា – ឧសភា៖ គ្រឹះ និង SEO (Jan – May)</h4>
+                  <p data-i18n="ph1Desc">ចុះឈ្មោះ Search Engine, បង្កើតតំណភ្ជាប់ / Affiliates, កែលម្អ SEO, សេចក្តីប្រកាសព័ត៌មាន និង Email C1។</p>
+                </div>
+              </div>
+
+              <div class="timeline-phase">
+                <span class="phase-dot pink" aria-hidden="true"></span>
+                <div>
+                  <h4 data-i18n="ph2Title">មិថុនា៖ ការបើកដំណើរការឡើងវិញ (Jun Re-Launch)</h4>
+                  <p data-i18n="ph2Desc">Re-launch គេហទំព័រ, Banner ads, Print ads, E-catalogue និងសិក្ខាសាលា (Seminars)។</p>
+                </div>
+              </div>
+
+              <div class="timeline-phase">
+                <span class="phase-dot yellow" aria-hidden="true"></span>
+                <div>
+                  <h4 data-i18n="ph3Title">កក្កដា – ធ្នូ៖ រក្សាទំនាក់ទំនង (Jul – Dec)</h4>
+                  <p data-i18n="ph3Desc">ផ្ញើ E-newsletter ជាប្រចាំ, Email C2, Postcards / Direct mail និងសិក្ខាសាលាបន្ត។</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="attr-side">
+              <div class="sketch-card shadow-blue attr-card pop-in pop-d3">
+                <h3 data-i18n="attrTitle">ការវាស់វែង Multi-Touch Attribution (Airline)</h3>
+                <div class="attr-list">
+                  <div class="attr-row">
+                    <span>Direct to Site</span>
+                    <span class="attr-tag">58% → 44%</span>
+                  </div>
+                  <div class="attr-row">
+                    <span>PPC Brand</span>
+                    <span class="attr-tag">12% → 17% (+5%)</span>
+                  </div>
+                  <div class="attr-row">
+                    <span>E-mail Marketing</span>
+                    <span class="attr-tag">3% → 9% (3×)</span>
+                  </div>
+                  <div class="attr-row">
+                    <span>SEO Non-Brand</span>
+                    <span class="attr-tag">2% → 4% (2×)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:center;" class="pop-in pop-d4">
+                <div class="flork-wrap flork-float-alt" title="Click me!">
+                  <div class="speech-bubble yellow">JAN – DEC!</div>
+                  <svg width="134" height="106" viewBox="0 0 150 116" fill="none">
+                    <path d="M48 112 C44 82, 48 44, 62 24 C72 10, 94 12, 100 28 C108 50, 108 82, 106 112 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="69" cy="42" r="3.2" fill="#1f2937"/>
+                    <circle cx="87" cy="42" r="3.2" fill="#1f2937"/>
+                    <path d="M71 55 Q78 62 85 55" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="62" cy="51" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                    <ellipse cx="94" cy="51" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.65"/>
+                    <path d="M50 76 C36 72, 32 60, 36 50" stroke="#1f2937" stroke-width="3.8" stroke-linecap="round"/>
+                    <path d="M104 76 C120 74, 126 62, 120 52" stroke="#1f2937" stroke-width="3.8" stroke-linecap="round"/>
+                    <!-- Mini Calendar prop -->
+                    <rect x="108" y="34" width="30" height="28" rx="4" fill="#fef9c3" stroke="#1f2937" stroke-width="2.6"/>
+                    <rect x="108" y="34" width="30" height="8" rx="2" fill="#ec4899" stroke="#1f2937" stroke-width="2.2"/>
+                    <text x="114" y="55" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#1f2937">12M</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 12: FACEBOOK CASE STUDY (PDF Slide 11)
+             ===================================================== -->
+        <section class="slide" data-slide="12" aria-label="Slide 12: Case Study Facebook">
+          <div class="slide-heading-wrap pop-in pop-d1">
+            <div class="marker-title-block">
+              <h2 class="marker-title" data-i18n="s12Title">ករណីសិក្សា៖ Facebook (Titan of the Digital)</h2>
+              <svg class="underline-svg" viewBox="0 0 340 12" fill="none">
+                <path d="M4 8 C80 2, 190 12, 325 5" stroke="#3b4cca" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="slide-tag" data-i18n="s12Tag">យុទ្ធសាស្ត្រ ១៨ ខែ</div>
+          </div>
+
+          <div class="fb-cards-3">
+            <!-- Card 1: Compass -->
+            <article class="sketch-card shadow-blue fb-card pop-in pop-d1">
+              <div class="tape blue" aria-hidden="true"></div>
+              <div class="fb-circle-icon blue" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="10" stroke="#ffffff" stroke-width="2.5"/>
+                  <polygon points="17,11 11,13 13,17 17,11" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3 data-i18n="fb1Title">១. យុទ្ធសាស្ត្រទីផ្សារ ១៨ ខែ</h3>
+              <p data-i18n="fb1Desc">ក្នុងនាមប្រធានទីផ្សារ Facebook ពង្រីកទម្រង់ផ្សាយលើទូរស័ព្ទ ការកំណត់គោលដៅច្បាស់ និងការចូលរួមរបស់អ្នកប្រើប្រាស់។</p>
+            </article>
+
+            <!-- Card 2: Line Chart -->
+            <article class="sketch-card shadow-pink fb-card pop-in pop-d2">
+              <div class="tape pink" aria-hidden="true"></div>
+              <div class="fb-circle-icon pink" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M5 21 L23 21 M5 7 L5 21" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M8 17 L13 12 L17 15 L22 9" stroke="#fef9c3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="fb2Title">២. សូចនាករវិនិយោគិន និងអតិថិជន</h3>
+              <p data-i18n="fb2Desc">វាស់វែងកំណើន DAU/MAU, ចំណូលក្នុងម្នាក់ (ARPU), ROAS, អត្រាបំប្លែង និងតម្លៃអតិថិជន (LTV)។</p>
+            </article>
+
+            <!-- Card 3: Shield -->
+            <article class="sketch-card shadow-yellow fb-card pop-in pop-d3">
+              <div class="tape yellow" aria-hidden="true"></div>
+              <div class="fb-circle-icon yellow" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 4 L22 7.5 L22 14 C22 19, 18.5 22.5, 14 24 C9.5 22.5, 6 19, 6 14 L6 7.5 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M11 14 L13 16 L17.5 11.5" stroke="#3b4cca" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="fb3Title">៣. ការវិភាគស្ថានភាព និងហានិភ័យ</h3>
+              <p data-i18n="fb3Desc">វាយតម្លៃហានិភ័យឯកជនភាពទិន្នន័យ ការធុញទ្រាន់ការផ្សាយ ការប្រកួតប្រជែងថ្មីៗ និងទំនុកចិត្តអ្នកប្រើប្រាស់។</p>
+            </article>
+          </div>
+
+          <div class="sketch-card shadow-pink future-strip pop-in pop-d4">
+            <div class="future-strip-text">
+              <h4 data-i18n="fbTakeTitle">🏆 សេចក្តីសន្និដ្ឋានស្នូលនៃជំពូកទី ៨</h4>
+              <p data-i18n="fbTakeDesc">យុទ្ធនាការជោគជ័យភ្ជាប់អន្តរកម្ម Pull, ទិន្នន័យ RFM, មាតិកាត្រូវចំណុច, ថវិកា Direct/Brand និងប្រតិទិនរួម ១២ ខែ។</p>
+            </div>
+
+            <div class="flork-wrap flork-float-alt" title="Click me!">
+              <div class="speech-bubble yellow">CASE PRO!</div>
+              <svg width="110" height="96" viewBox="0 0 118 106" fill="none">
+                <path d="M40 102 C38 76, 40 44, 52 28 C60 16, 76 18, 82 32 C88 50, 88 78, 86 102 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="58" cy="44" r="3" fill="#1f2937"/>
+                <circle cx="72" cy="44" r="3" fill="#1f2937"/>
+                <path d="M58 55 Q65 63 72 55 Z" fill="#f472b6" stroke="#1f2937" stroke-width="2.5"/>
+                <ellipse cx="51" cy="52" rx="4" ry="2.5" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="79" cy="52" rx="4" ry="2.5" fill="#f472b6" opacity="0.65"/>
+                <path d="M42 74 C28 70, 22 58, 26 48" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M84 74 C98 76, 104 66, 100 58" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M12 24 L36 24 L33 40 C32 45, 16 45, 15 40 Z" fill="#facc15" stroke="#1f2937" stroke-width="2.5"/>
+                <path d="M24 43 L24 51 M17 51 L31 51" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 13: THANK YOU & Q&A (PDF Slide 12)
+             ===================================================== -->
+        <section class="slide slide-thankyou-layout" data-slide="13" aria-label="Slide 13: Thank You">
+          <div class="thankyou-hero">
+            <div class="hero-kicker pop-in pop-d1" data-i18n="s13Kicker">បញ្ចប់បទបង្ហាញ</div>
+            <h2 class="thankyou-title pop-in pop-d1" data-i18n="s13Title">សូមអរគុណ!</h2>
+            <div class="hero-underline-wrap pop-in pop-d2" aria-hidden="true">
+              <svg width="420" height="16" viewBox="0 0 420 16" fill="none">
+                <path d="M10 9 C110 2, 240 15, 410 6" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="sketch-card shadow-blue qa-card pop-in pop-d2">
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="s13QA">សំណួរ និងការពិភាក្សា? · ជំពូកទី ៨៖ ការរៀបចំផែនការយុទ្ធនាការឌីជីថល</span>
+            </div>
+
+            <div style="margin-top: 14px;" class="pop-in pop-d3">
+              <button type="button" class="doodle-btn is-pink" id="btn-replay">
+                <span aria-hidden="true">↺</span>
+                <span data-i18n="btnReplay">ទៅទំព័រដើម</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="thankyou-florks pop-in pop-d4">
+            <div class="flork-wrap flork-float" title="Click me!">
+              <div class="speech-bubble pink">ANY Q'S?</div>
+              <svg width="136" height="145" viewBox="0 0 136 145" fill="none">
+                <path d="M40 140 C38 100, 40 56, 52 34 C62 18, 82 20, 88 36 C96 58, 96 100, 94 140 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="60" cy="54" r="3.5" fill="#1f2937"/>
+                <circle cx="78" cy="54" r="3.5" fill="#1f2937"/>
+                <path d="M62 67 Q69 75 76 67" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                <ellipse cx="52" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="85" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <path d="M42 96 C26 92, 22 80, 26 70" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <path class="flork-wave-arm" d="M88 94 C106 82, 114 64, 110 48" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="flork-wrap flork-float-alt" title="Click me!">
+              <div class="speech-bubble blue">THANK YOU!</div>
+              <svg width="150" height="156" viewBox="0 0 150 156" fill="none">
+                <path d="M24 38 C20 30, 32 24, 36 33 C40 24, 52 30, 48 38 C44 45, 36 50, 36 50 C36 50, 28 45, 24 38 Z" fill="#f472b6" stroke="#1f2937" stroke-width="2.5"/>
+                <path d="M118 32 L121 22 L124 32 L134 35 L124 38 L121 48 L118 38 L108 35 Z" fill="#facc15" stroke="#1f2937" stroke-width="2"/>
+                <path d="M48 150 C44 106, 48 56, 62 32 C72 16, 94 18, 102 36 C110 60, 110 108, 108 150 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M64 50 Q69 44 74 50" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M84 50 Q89 44 94 50" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M68 62 Q79 74 90 62 Z" fill="#f472b6" stroke="#1f2937" stroke-width="3"/>
+                <ellipse cx="59" cy="60" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.7"/>
+                <ellipse cx="98" cy="60" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.7"/>
+                <path d="M50 98 C32 88, 26 70, 32 54" stroke="#1f2937" stroke-width="4.2" stroke-linecap="round"/>
+                <path class="flork-wave-arm-center" d="M104 98 C122 86, 128 68, 122 52" stroke="#1f2937" stroke-width="4.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="flork-wrap flork-float" title="Click me!">
+              <div class="speech-bubble yellow">HIGH ROI!</div>
+              <svg width="136" height="145" viewBox="0 0 136 145" fill="none">
+                <path d="M40 140 C38 100, 40 56, 52 34 C62 18, 82 20, 88 36 C96 58, 96 100, 94 140 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="60" cy="54" r="3.5" fill="#1f2937"/>
+                <circle cx="78" cy="54" r="3.5" fill="#1f2937"/>
+                <path d="M62 67 Q69 75 76 67" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>
+                <ellipse cx="52" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <ellipse cx="85" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.65"/>
+                <path d="M42 96 C26 92, 22 80, 26 70" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+                <path class="flork-wave-arm" d="M88 94 C106 82, 114 64, 110 48" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- BOTTOM NAVIGATION & PROGRESS BAR -->
+      <footer class="stage-bottombar">
+        <div class="nav-controls-row">
+          <div class="nav-btn-group">
+            <button id="btn-prev" class="doodle-btn" type="button" title="Previous Slide (ArrowLeft)">
+              <span aria-hidden="true">←</span>
+              <span data-i18n="btnPrev">មុន</span>
+            </button>
+            <button id="btn-next" class="doodle-btn is-pink" type="button" title="Next Slide (ArrowRight / Space)">
+              <span data-i18n="btnNext">បន្ទាប់</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="keyboard-hint" data-i18n="keyHint">
+            គ្រាប់ចុច៖ ← / → / Space • F៖ ពេញអេក្រង់ • G/O៖ ទិដ្ឋភាពរួម
+          </div>
+
+          <div class="slide-counter-pill" id="slide-counter" aria-live="polite">1 / 13</div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- OVERVIEW / GRID VIEW MODAL -->
+  <div class="overview-modal" id="overview-modal" role="dialog" aria-modal="true" aria-label="Slide Overview">
+    <div class="overview-sheet">
+      <div class="overview-header">
+        <h2 data-i18n="overviewTitle">ទិដ្ឋភាពស្លាយទាំងអស់ (១៣ ស្លាយ)</h2>
+        <button type="button" class="doodle-btn is-pink" id="btn-close-overview">
+          <span aria-hidden="true">✕</span>
+          <span data-i18n="btnClose">បិទ</span>
+        </button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TOTAL_SLIDES = 13;
+      let currentSlide = 1;
+      let currentLang = "km";
+      let chartMode = "mix";
+      let selectedBarIndex = 0;
+      let selectedLadderIndex = 0;
+
+      const stage = document.getElementById("slide-stage");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnReplay = document.getElementById("btn-replay");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const fullscreenLabel = document.getElementById("fullscreen-label");
+      const btnOverview = document.getElementById("btn-overview");
+      const btnCloseOverview = document.getElementById("btn-close-overview");
+      const overviewModal = document.getElementById("overview-modal");
+      const overviewGrid = document.getElementById("overview-grid");
+      const slideCounter = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+      const progressTrack = document.getElementById("progress-track");
+      const btnLang = document.getElementById("btn-lang");
+      const langLabel = document.getElementById("lang-label");
+
+      const ladderList = document.getElementById("ladder-list");
+      const ladderDetailTitle = document.getElementById("ladder-detail-title");
+      const ladderDetailBody = document.getElementById("ladder-detail-body");
+
+      const chartBody = document.getElementById("chart-body");
+      const chartLegend = document.getElementById("chart-legend");
+      const chartTitle = document.getElementById("chart-title");
+      const chartDetailText = document.getElementById("chart-detail-text");
+      const btnMix = document.getElementById("mode-mix");
+      const btnRoi = document.getElementById("mode-roi");
+
+      // Bilingual Dictionary (KM default + EN toggle)
+      const i18n = {
+        km: {
+          brand: "ជំពូកទី ៨ · ទីផ្សារឌីជីថល",
+          btnOverview: "ទិដ្ឋភាពរួម",
+          btnFullscreen: "ពេញអេក្រង់",
+          btnExitFullscreen: "ចាកចេញ",
+          btnPrev: "មុន",
+          btnNext: "បន្ទាប់",
+          btnReplay: "ទៅទំព័រដើម",
+          btnClose: "បិទ",
+          keyHint: "គ្រាប់ចុច៖ ← / → / Space • F៖ ពេញអេក្រង់ • G/O៖ ទិដ្ឋភាពរួម",
+          overviewTitle: "ទិដ្ឋភាពស្លាយទាំងអស់ (១៣ ស្លាយ)",
+          s1Kicker: "សាកលវិទ្យាល័យវេស្ទើន · ទីផ្សារឌីជីថល",
+          s1Title: "បទបង្ហាញគម្រោង",
+          s1Subtitle: "ជំពូកទី ៨៖ ការរៀបចំផែនការយុទ្ធនាការសម្រាប់ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល",
+          s1AltSub: "Chapter 8: Campaign Planning for Digital Media · Western University",
+          pillSteps: "៦ ជំហានផែនការ",
+          pillMembers: "សមាជិក ៥ នាក់",
+          pillReach: "21.7M ការមើលឃើញ",
+          pillCase: "ករណីសិក្សា Facebook",
+          s2Title: "ក្រុមការងាររបស់យើង",
+          s2Tag: "សមាជិក ៥ នាក់",
+          m1Name: "សមាជិកទី ១",
+          m1Role: "អ្នកយុទ្ធសាស្ត្រយុទ្ធនាការ",
+          m1Desc: "ណែនាំជំពូក, Push ទល់ Pull និងជណ្ដើរវាស់វែងជំហាន ១។",
+          m2Name: "សមាជិកទី ២",
+          m2Role: "អ្នកវិភាគ Funnel & Insight",
+          m2Desc: "Funnel ប្រសិទ្ធភាព, SMART និងការវិភាគទិន្នន័យជំហាន ២។",
+          m3Name: "សមាជិកទី ៣",
+          m3Role: "អ្នកជំនាញគោលដៅអតិថិជន",
+          m3Desc: "អថេរកំណត់គោលដៅទាំង ៦, RFM និងប៉ុស្តិ៍ផ្សព្វផ្សាយជំហាន ៣។",
+          m4Name: "សមាជិកទី ៤",
+          m4Role: "ប្រធានមាតិកា & ច្នៃប្រឌិត",
+          m4Desc: "Big Idea, ការផ្តល់ជូន CTA និងតារាងមាតិកាជំហាន ៤។",
+          m5Name: "សមាជិកទី ៥",
+          m5Role: "អ្នកគ្រប់គ្រងថវិកា & ករណីសិក្សា",
+          m5Desc: "ថវិកា Direct/Brand ជំហាន ៥, ប្រតិទិន ៦ និងករណី Facebook។",
+          s2Tip: "គន្លឹះ៖ ចុចលើឈ្មោះសមាជិកណាមួយខាងលើដើម្បីកែប្រែឈ្មោះផ្ទាល់មុនពេលធ្វើបទបង្ហាញ!",
+          s3Title: "ជំហានទាំង ៦ នៃផែនការយុទ្ធនាការ",
+          s3Tag: "ផែនទីបង្ហាញផ្លូវ",
+          st1Title: "១. កំណត់គោលដៅ និងតាមដាន",
+          st1Desc: "កំណត់សូចនាករ SMART (Reach, Conversion, CPC, CPA, ROI/ROAS & LTV)។",
+          st2Title: "២. ការវិភាគទិន្នន័យយុទ្ធនាការ",
+          st2Desc: "សិក្សាអតិថិជន ឥរិយាបថទិញ/ស្វែងរក គំរូ eBusiness និងគូប្រកួត។",
+          st3Title: "៣. ការបែងចែក និងកំណត់គោលដៅ",
+          st3Desc: "បែងចែកអតិថិជនតាមទំនាក់ទំនង ប្រជាសាស្ត្រ វដ្តជីវិត តម្លៃ RFM និងចិត្តសាស្ត្រ។",
+          st4Title: "៤. គំនិតធំ ការផ្តល់ជូន និងមាតិកា",
+          st4Desc: "បង្កើត Big Idea សារ CTA និងតារាងមាតិកា (Entertain, Inspire, Educate, Convince)។",
+          st5Title: "៥. ថវិកា និងប្រព័ន្ធផ្សព្វផ្សាយ",
+          st5Desc: "បែងចែកថវិកា Direct Response ទល់ Brand Building លើ PPC, Display និង Affiliates។",
+          st6Title: "៦. ការរួមបញ្ចូល និងកាលវិភាគ",
+          st6Desc: "រៀបចំប្រតិទិន ១២ ខែ និងវាស់វែង Multi-Touch Attribution គ្រប់ប៉ុស្តិ៍។",
+          s4Title: "ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល ទល់ បុរាណ",
+          s4Tag: "Push ទល់ Pull",
+          pushTitle: "ប្រព័ន្ធផ្សព្វផ្សាយបុរាណ (Push)",
+          push1: "ការផ្សព្វផ្សាយពីមួយទៅច្រើន (One-to-many) តាមទូរទស្សន៍ វិទ្យុ និងបោះពុម្ព។",
+          push2: "ទស្សនិកជនទទួលព័ត៌មានដោយអកម្ម (Lean-back passive audience)។",
+          push3: "ការទំនាក់ទំនងឯកតោភាគី (One-way monologue) គ្មានការសន្ទនាផ្ទាល់។",
+          push4: "មតិត្រឡប់យឺត និងពិបាកវាស់វែងឥទ្ធិពលជាក់លាក់ភ្លាមៗ។",
+          pullTitle: "ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល (Pull)",
+          pull1: "ការសន្ទនាអន្តរកម្មពីមួយទៅមួយ និងច្រើនទៅច្រើន (1-to-1 & many-to-many)។",
+          pull2: "អ្នកប្រើប្រាស់ចូលរួមសកម្ម (Lean-forward) ស្វែងរក និងចុចតំណ។",
+          pull3: "មានទិន្នន័យត្រឡប់ភ្លាមៗតាមគំរូ Schramm (Web Analytics Feedback)។",
+          pull4: "កែសម្រួលពេលវេលា សារ និងគោលដៅយុទ្ធនាការបានរហ័ស។",
+          schrammHead: "គំរូទំនាក់ទំនង Schramm (1955) លើអ៊ីនធឺណិត៖",
+          schrammBody: "Source (Website) → Message (Content/Email) → Receiver (Browser) ជាមួយ Web Analytics Feedback ដើម្បីកាត់បន្ថយ Noise!",
+          s5Title: "ជំហានទី ១៖ ជណ្ដើរវាស់វែងគោលដៅ",
+          s5Tag: "កម្រិត ០ → កម្រិត ៦",
+          s6Title: "ជំហានទី ១៖ ប្រសិទ្ធភាពការផ្សាយ និង SMART",
+          s6Tag: "គំរូយុទ្ធនាការ £700k",
+          fn1Title: "ការមើលឃើញ (Reach)",
+          fn1Sub: "CTR 0.23% · CPM £32.26",
+          fn2Title: "ចូលគេហទំព័រ (Visits)",
+          fn2Sub: "CPC £14.00",
+          fn3Title: "ឱកាសលក់ (Leads)",
+          fn3Sub: "បំប្លែង 33.4% · CPO £41.92",
+          fn4Title: "ការលក់សម្រេច (Sales)",
+          fn4Sub: "CPS £395.58 · 10.6%",
+          smartBudget: "ថ្លៃដើមផ្សព្វផ្សាយ៖ £700,000",
+          smartDesc: "Specific, Measurable, Actionable, Relevant, Time-related — ឧទាហរណ៍៖ បង្កើនការលក់ ២០%, បង្កើនចំណាយជាមធ្យមពី E3 ទៅ E4 និងកាត់បន្ថយការហៅទូរស័ព្ទ ១៥%។",
+          s7Title: "ជំហានទី ២៖ ការវិភាគទិន្នន័យយុទ្ធនាការ",
+          s7Tag: "Customer & Competitor Insight",
+          in1Title: "ទស្សនិកជន និងឥរិយាបថទិញ",
+          in1Desc: "វិភាគទស្សនិកជនគេហទំព័រ (Site audience) និងរបៀបដែលអតិថិជនសម្រេចចិត្តទិញតាមអនឡាញ។",
+          in2Title: "ការប្រើប្រាស់ប្រព័ន្ធផ្សព្វផ្សាយ",
+          in2Desc: "តាមដានទម្លាប់ប្រើប្រព័ន្ធផ្សព្វផ្សាយ (Media consumption) និងពាក្យគន្លឹះស្វែងរក (Search behaviour)។",
+          in3Title: "សកម្មភាព និងលទ្ធផលគូប្រកួត",
+          in3Desc: "សង្កេតយុទ្ធនាការគូប្រកួត (Competitor activity) និងប្រសិទ្ធភាពរបស់ពួកគេលើទីផ្សារ។",
+          ebizTitle: "គំរូអាជីវកម្មអេឡិចត្រូនិកទាំង ៧ (7 eBusiness Models)",
+          s8Title: "ជំហានទី ៣៖ ការបែងចែក និងកំណត់គោលដៅ",
+          s8Tag: "៦ អថេរកំណត់គោលដៅ",
+          thAttr: "អថេរកំណត់គោលដៅ",
+          thEx: "ឧទាហរណ៍ និងលក្ខណៈអនឡាញ",
+          r1Name: "១. ទំនាក់ទំនង",
+          r1Desc: "ទំនាក់ទំនងថ្មី (Prospects), អតិថិជនបច្ចុប្បន្ន និងអតិថិជនឈប់ប្រើ (Lapsed)។",
+          r2Name: "២. ប្រជាសាស្ត្រ (Demographic)",
+          r2Desc: "B2C (អាយុ ភេទ ទីតាំង) និង B2B (ទំហំក្រុមហ៊ុន ឧស្សាហកម្ម តួនាទី)។",
+          r3Name: "៣. វដ្តជីវិតអតិថិជន",
+          r3Desc: "ពេលវេលាចុះឈ្មោះ ចំនួនការទិញ សកម្ម/អសកម្ម (ឧ. ធនាគារ First Direct)។",
+          r4Name: "៤. តម្លៃអតិថិជន (Value)",
+          r4Desc: "អតិថិជន LTV ខ្ពស់ទាក់ទងផ្ទាល់ · អតិថិជនទូទៅប្រើប៉ុស្តិ៍ឌីជីថលចំណេញថ្លៃ។",
+          r5Name: "៥. ឥរិយាបថ (Behaviour)",
+          r5Desc: "ការស្វែងរក ការចុចតំណ ការទិញមុនៗ និងការវិភាគ",
+          r6Name: "៦. ចិត្តសាស្ត្រ (Psychographic)",
+          r6Desc: "Early adopter, ស្មោះត្រង់នឹងម៉ាក, ការគិតពីហានិភ័យ និងតម្លៃ។",
+          tgtChanTitle: "ប៉ុស្តិ៍កំណត់គោលដៅទាំង ៤",
+          s9Title: "ជំហានទី ៤៖ ការអភិវឌ្ឍសារ និងមាតិកា",
+          s9Tag: "Content Marketing Matrix",
+          mxLeft: "Awareness (ការស្គាល់)",
+          mxRight: "Purchase (ការទិញ)",
+          q1Title: "កម្សាន្ត (Entertain)",
+          q1Desc: "Virals, Quizzes, Branded Videos, Games & Competitions (Emotional · Awareness)",
+          q2Title: "បំផុសគំនិត (Inspire)",
+          q2Desc: "Celebrity Endorsements, Community Forums & Reviews (Emotional · Purchase)",
+          q3Title: "អប់រំ (Educate)",
+          q3Desc: "Articles, Infographics, Guides, Ebooks & Trend Reports (Rational · Awareness)",
+          q4Title: "បញ្ចុះបញ្ចូល (Convince)",
+          q4Desc: "Case Studies, Interactive Demos, Checklists & Price Guides (Rational · Purchase)",
+          mxVertical: "↕ Emotional (អារម្មណ៍) · · · Rational (ហេតុផល)",
+          ctaTitle: "គំនិតធំ & សារជំរុញសកម្មភាព (Offers & CTA)",
+          cta1: "ប្រើប័ណ្ណបញ្ចុះតម្លៃ (Coupon) ឬទិញឥឡូវដើម្បីទទួលការបញ្ចុះតម្លៃ។",
+          cta2: "ទាញយកការសាកល្បងឥតគិតថ្លៃ (Free trial / Beta)។",
+          cta3: "ចុះឈ្មោះទទួលព្រឹត្តិបត្រ (Newsletter) និងចែករំលែកទៅមិត្តភក្តិ។",
+          cta4: "ចុចតំណភ្ជាប់ ឬទាក់ទងមកលេខទូរស័ព្ទភ្លាមៗ។",
+          s10Title: "ជំហានទី ៥៖ ការរៀបចំថវិកា និងប្រព័ន្ធផ្សព្វផ្សាយ",
+          s10Tag: "Direct Response ទល់ Brand",
+          chartTitleMix: "ការបែងចែកថវិកាតាមគោលដៅ (£50k – £500k)",
+          chartTitleRoi: "ROI នៃការវិនិយោគ £100k (%)",
+          btnMix: "ថវិកា Direct/Brand",
+          btnRoi: "ROI £100k %",
+          lgPpc: "ស្វែងរកបង់ប្រាក់ (PPC)",
+          lgDisplay: "បដាបង្ហាញ (Display)",
+          lgAff: "ដៃគូផ្សព្វផ្សាយ (Affiliates)",
+          b1Head: "Direct Response (£50k–£500k):",
+          b1Body: "ចាប់ផ្តើមពី PPC 60% & Affiliates 30% សម្រាប់សាកល្បង ២–៤ សប្តាហ៍ រួចពង្រីក Display ដល់ 40% ក្នុង ១២ ខែ។",
+          b2Head: "Brand Building (£50k–£500k):",
+          b2Body: "ផ្តោតលើ Display 80% នៅកម្រិត £50k និងបន្ថែម PPC 40% + Partnerships នៅកម្រិត £500k។",
+          s11Title: "ជំហានទី ៦៖ កាលវិភាគរួម ១២ ខែ & Attribution",
+          s11Tag: "មករា – ធ្នូ (Jan – Dec)",
+          ph1Title: "មករា – ឧសភា៖ គ្រឹះ និង SEO (Jan – May)",
+          ph1Desc: "ចុះឈ្មោះ Search Engine, បង្កើតតំណភ្ជាប់ / Affiliates, កែលម្អ SEO, សេចក្តីប្រកាសព័ត៌មាន និង Email C1។",
+          ph2Title: "មិថុនា៖ ការបើកដំណើរការឡើងវិញ (Jun Re-Launch)",
+          ph2Desc: "Re-launch គេហទំព័រ, Banner ads, Print ads, E-catalogue និងសិក្ខាសាលា (Seminars)។",
+          ph3Title: "កក្កដា – ធ្នូ៖ រក្សាទំនាក់ទំនង (Jul – Dec)",
+          ph3Desc: "ផ្ញើ E-newsletter ជាប្រចាំ, Email C2, Postcards / Direct mail និងសិក្ខាសាលាបន្ត។",
+          attrTitle: "ការវាស់វែង Multi-Touch Attribution (Airline)",
+          s12Title: "ករណីសិក្សា៖ Facebook (Titan of the Digital)",
+          s12Tag: "យុទ្ធសាស្ត្រ ១៨ ខែ",
+          fb1Title: "១. យុទ្ធសាស្ត្រទីផ្សារ ១៨ ខែ",
+          fb1Desc: "ក្នុងនាមប្រធានទីផ្សារ Facebook ពង្រីកទម្រង់ផ្សាយលើទូរស័ព្ទ ការកំណត់គោលដៅច្បាស់ និងការចូលរួមរបស់អ្នកប្រើប្រាស់។",
+          fb2Title: "២. សូចនាករវិនិយោគិន និងអតិថិជន",
+          fb2Desc: "វាស់វែងកំណើន DAU/MAU, ចំណូលក្នុងម្នាក់ (ARPU), ROAS, អត្រាបំប្លែង និងតម្លៃអតិថិជន (LTV)។",
+          fb3Title: "៣. ការវិភាគស្ថានភាព និងហានិភ័យ",
+          fb3Desc: "វាយតម្លៃហានិភ័យឯកជនភាពទិន្នន័យ ការធុញទ្រាន់ការផ្សាយ ការប្រកួតប្រជែងថ្មីៗ និងទំនុកចិត្តអ្នកប្រើប្រាស់។",
+          fbTakeTitle: "🏆 សេចក្តីសន្និដ្ឋានស្នូលនៃជំពូកទី ៨",
+          fbTakeDesc: "យុទ្ធនាការជោគជ័យភ្ជាប់អន្តរកម្ម Pull, ទិន្នន័យ RFM, មាតិកាត្រូវចំណុច, ថវិកា Direct/Brand និងប្រតិទិនរួម ១២ ខែ។",
+          s13Kicker: "បញ្ចប់បទបង្ហាញ",
+          s13Title: "សូមអរគុណ!",
+          s13QA: "សំណួរ និងការពិភាក្សា? · ជំពូកទី ៨៖ ការរៀបចំផែនការយុទ្ធនាការឌីជីថល"
+        },
+        en: {
+          brand: "Chapter 8 · Digital Media",
+          btnOverview: "Overview",
+          btnFullscreen: "Fullscreen",
+          btnExitFullscreen: "Exit Full",
+          btnPrev: "Prev",
+          btnNext: "Next",
+          btnReplay: "Back to Start",
+          btnClose: "Close",
+          keyHint: "Keys: ← / → / Space • F: Fullscreen • G/O: Overview",
+          overviewTitle: "Slide Overview (All 13 Slides)",
+          s1Kicker: "Western University · Digital Marketing",
+          s1Title: "PROJECT PRESENTATION",
+          s1Subtitle: "Chapter 8: Campaign Planning for Digital Media",
+          s1AltSub: "ជំពូកទី ៨៖ ការរៀបចំផែនការយុទ្ធនាការសម្រាប់ប្រព័ន្ធផ្សព្វផ្សាយឌីជីថល · Western University",
+          pillSteps: "6 Planning Steps",
+          pillMembers: "5 Team Members",
+          pillReach: "21.7M Ad Reach",
+          pillCase: "Facebook Case Study",
+          s2Title: "OUR TEAM",
+          s2Tag: "5 Campaign Members",
+          m1Name: "Member 1",
+          m1Role: "Campaign Strategist",
+          m1Desc: "Chapter intro, Push vs. Pull & Step 1 measurement ladder.",
+          m2Name: "Member 2",
+          m2Role: "Funnel & Insight Analyst",
+          m2Desc: "Ad effectiveness funnel, SMART goals & Step 2 insights.",
+          m3Name: "Member 3",
+          m3Role: "Targeting Specialist",
+          m3Desc: "6 targeting variables, RFM behaviour & Step 3 channels.",
+          m4Name: "Member 4",
+          m4Role: "Creative & Content Lead",
+          m4Desc: "Big Idea, CTA offers & Step 4 Content Marketing Matrix.",
+          m5Name: "Member 5",
+          m5Role: "Media Mix & Case Lead",
+          m5Desc: "Step 5 Direct/Brand budget, Step 6 schedule & Facebook case.",
+          s2Tip: "Tip: Click any member name above to edit it directly before presenting!",
+          s3Title: "6-STEP CAMPAIGN ROADMAP",
+          s3Tag: "Planning Process",
+          st1Title: "1. Goal Setting & Tracking",
+          st1Desc: "Define SMART KPIs across Reach, Conversion, CPC, CPA, ROI/ROAS & LTV.",
+          st2Title: "2. Campaign Insight",
+          st2Desc: "Audit audience buying & search behaviour, eBusiness models & competitors.",
+          st3Title: "3. Segmentation & Targeting",
+          st3Desc: "Target by Relationship, Demographic, Lifecycle, Value, RFM & Psychographics.",
+          st4Title: "4. Big Idea, Offer & Creative",
+          st4Desc: "Craft CTA offers and align content via Entertain, Inspire, Educate & Convince.",
+          st5Title: "5. Budgeting & Media Mix",
+          st5Desc: "Balance Direct Response vs. Brand Building across PPC, Display & Affiliates.",
+          st6Title: "6. Integration & Schedule",
+          st6Desc: "Coordinate a 12-month Jan–Dec calendar and multi-touch attribution.",
+          s4Title: "DIGITAL VS. TRADITIONAL MEDIA",
+          s4Tag: "Push vs. Pull",
+          pushTitle: "Traditional Media (Push)",
+          push1: "One-to-many broadcast via TV, radio, and print ads.",
+          push2: "Lean-back passive audience consuming fixed schedules.",
+          push3: "One-way monologue with limited two-way interaction.",
+          push4: "Delayed feedback and harder real-time ROI tracking.",
+          pullTitle: "Digital Media (Pull)",
+          pull1: "Interactive one-to-one and many-to-many dialogues.",
+          pull2: "Lean-forward active users searching and clicking links.",
+          pull3: "Real-time web analytics feedback loop (Schramm model).",
+          pull4: "Agile campaign timing, targeting, and message testing.",
+          schrammHead: "Schramm (1955) Internet Model:",
+          schrammBody: "Source (Website) → Message (Content/Email) → Receiver (Browser) with Web Analytics Feedback to overcome Noise!",
+          s5Title: "STEP 1: GOAL SETTING LADDER",
+          s5Tag: "Step 0 → Step 6",
+          s6Title: "STEP 1: AD FUNNEL & SMART GOALS",
+          s6Tag: "£700k Campaign Model",
+          fn1Title: "Ad Impressions (Reach)",
+          fn1Sub: "CTR 0.23% · CPM £32.26",
+          fn2Title: "Website Visits / Clicks",
+          fn2Sub: "CPC £14.00",
+          fn3Title: "Opportunities (Leads)",
+          fn3Sub: "33.4% Conv. · CPO £41.92",
+          fn4Title: "Outcomes (Sales)",
+          fn4Sub: "CPS £395.58 · 10.6%",
+          smartBudget: "Total Media Cost: £700,000",
+          smartDesc: "Specific, Measurable, Actionable, Relevant, Time-related — e.g., achieve 20% online/call sales, raise store spend E3→E4, cut phone enquiries 15%.",
+          s7Title: "STEP 2: CAMPAIGN INSIGHT",
+          s7Tag: "Customer & Competitor Audit",
+          in1Title: "Audience & Buying Behaviour",
+          in1Desc: "Analyze site audience profiles and how customers research and buy online.",
+          in2Title: "Media & Search Behaviour",
+          in2Desc: "Track customer media consumption habits and search engine keywords.",
+          in3Title: "Competitor Activity & Performance",
+          in3Desc: "Benchmark competitor campaigns, ad creatives, and market performance.",
+          ebizTitle: "7 Common eBusiness Models",
+          s8Title: "STEP 3: SEGMENTATION & TARGETING",
+          s8Tag: "6 Targeting Variables",
+          thAttr: "Targeting Variable",
+          thEx: "Online Targeting Attributes & Examples",
+          r1Name: "1. Relationship",
+          r1Desc: "New contacts (prospects), nursery, existing & lapsed customers.",
+          r2Name: "2. Demographic",
+          r2Desc: "B2C (age, gender, location) & B2B (company size, industry, role).",
+          r3Name: "3. Lifecycle Stage",
+          r3Desc: "Time since registration, order count, active vs. inactive (e.g., First Direct).",
+          r4Name: "4. Value",
+          r4Desc: "Direct contact for high-LTV buyers · cost-effective digital for lower-value tiers.",
+          r5Name: "5. Behaviour",
+          r5Desc: "Search terms, link clicks, channel preference, purchase history &",
+          r6Name: "6. Psychographic",
+          r6Desc: "Early adopter, brand loyal, risk attitude & price-conscious buyers.",
+          tgtChanTitle: "4 Targeting Channels",
+          s9Title: "STEP 4: OFFER & CONTENT MATRIX",
+          s9Tag: "Content Marketing Matrix",
+          mxLeft: "Awareness",
+          mxRight: "Purchase",
+          q1Title: "Entertain",
+          q1Desc: "Virals, Quizzes, Branded Videos, Games & Competitions (Emotional · Awareness)",
+          q2Title: "Inspire",
+          q2Desc: "Celebrity Endorsements, Community Forums & Reviews (Emotional · Purchase)",
+          q3Title: "Educate",
+          q3Desc: "Articles, Infographics, Guides, Ebooks & Trend Reports (Rational · Awareness)",
+          q4Title: "Convince",
+          q4Desc: "Case Studies, Interactive Demos, Checklists & Price Guides (Rational · Purchase)",
+          mxVertical: "↕ Emotional · · · Rational",
+          ctaTitle: "Big Idea & Actionable CTA Offers",
+          cta1: "Use coupon at counter or buy now to receive a discount.",
+          cta2: "Download a free trial / beta version of the product.",
+          cta3: "Subscribe to monthly newsletter & share with friends.",
+          cta4: "Follow the link or contact immediately by phone.",
+          s10Title: "STEP 5: BUDGETING & MEDIA MIX",
+          s10Tag: "Direct Response vs. Brand",
+          chartTitleMix: "Media Investment Mix by Goal (£50k – £500k)",
+          chartTitleRoi: "£100k Media Investment ROI (%)",
+          btnMix: "Direct / Brand Mix",
+          btnRoi: "£100k ROI %",
+          lgPpc: "Paid Search (PPC)",
+          lgDisplay: "Display Ads",
+          lgAff: "Affiliates",
+          b1Head: "Direct Response (£50k–£500k):",
+          b1Body: "Start with 60% PPC & 30% Affiliates for a 2–4 week test, scaling Display up to 40% over 12 months.",
+          b2Head: "Brand Building (£50k–£500k):",
+          b2Body: "Prioritize 80% Display at £50k peak times, balancing to 40% PPC & 60% Display + sponsorships at £500k.",
+          s11Title: "STEP 6: INTEGRATED SCHEDULE & ATTRIBUTION",
+          s11Tag: "Jan – Dec Timeline",
+          ph1Title: "Jan – May: Foundation & SEO",
+          ph1Desc: "SE registration, link building / affiliates, SEO optimisation, press releases & Email C1.",
+          ph2Title: "Jun: Campaign Re-Launch Peak",
+          ph2Desc: "Site re-launch, banner ads, print ads, e-catalogue & interactive seminars.",
+          ph3Title: "Jul – Dec: Sustain & Nurture",
+          ph3Desc: "Recurring e-newsletters, Email C2, postcards / direct mail & ongoing seminars.",
+          attrTitle: "Multi-Touch Attribution (Airline Mix)",
+          s12Title: "CASE STUDY: FACEBOOK",
+          s12Tag: "Titan of the Digital",
+          fb1Title: "1. 18-Month Marketing Strategy",
+          fb1Desc: "As Marketing Director, expand mobile/social ad formats, targeting precision, and user engagement over 18 months.",
+          fb2Title: "2. Investor & Customer Metrics",
+          fb2Desc: "Benchmark DAU/MAU growth, ARPU, ad revenue, ROAS, conversion rate, and Customer Lifetime Value (LTV).",
+          fb3Title: "3. Situation & Business Risk Analysis",
+          fb3Desc: "Assess data privacy regulations, ad fatigue, rival social platforms, and long-term user trust risks.",
+          fbTakeTitle: "🏆 Chapter 8 Core Takeaway",
+          fbTakeDesc: "Winning digital campaigns unite Pull dialogue, RFM targeting, Content Matrix fit, Direct/Brand mix & 12-month integration.",
+          s13Kicker: "End of Presentation",
+          s13Title: "THANK YOU!",
+          s13QA: "Questions & Discussion? · Chapter 8: Campaign Planning for Digital Media"
+        }
+      };
+
+      // Slide 5 Ladder Data (PDF Slide 4)
+      const ladderData = [
+        {
+          stepKm: "កម្រិត ៦",
+          stepEn: "Step 6",
+          labelKm: "តម្លៃអតិថិជនពេញមួយជីវិត (Lifetime Value)",
+          labelEn: "Lifetime Value (LTV)",
+          width: 100,
+          color: "c-pink",
+          detailKm: "វាស់វែងតម្លៃប្រាក់ចំណេញសរុបដែលអតិថិជនម្នាក់បង្កើតជូនអាជីវកម្មពេញមួយជីវិត។",
+          detailEn: "Measures total long-term net value a customer generates across their entire relationship."
+        },
+        {
+          stepKm: "កម្រិត ៥",
+          stepEn: "Step 5",
+          labelKm: "សន្ទស្សន៍ម៉ាកយីហោ (Branding Metrics)",
+          labelEn: "Branding Metrics",
+          width: 88,
+          color: "c-pastel",
+          detailKm: "វាស់ការស្គាល់ម៉ាក (Brand awareness), ការចងចាំ និងភាពស្មោះត្រង់របស់អតិថិជន។",
+          detailEn: "Tracks brand awareness, recall, favourability, and repeat engagement."
+        },
+        {
+          stepKm: "កម្រិត ៤",
+          stepEn: "Step 4",
+          labelKm: "ផលចំណេញយុទ្ធនាការ (ROI % / ROAS)",
+          labelEn: "Campaign ROI (% / ROAS)",
+          width: 76,
+          color: "c-blue",
+          detailKm: "ROI = ប្រាក់ចំណេញ / ថ្លៃផ្សព្វផ្សាយ · ROAS = ចំណូលសរុប / ថ្លៃផ្សព្វផ្សាយ។",
+          detailEn: "ROI = Profit from referrer ÷ Ad Spend · ROAS = Total Revenue ÷ Ad Spend."
+        },
+        {
+          stepKm: "កម្រិត ៣",
+          stepEn: "Step 3",
+          labelKm: "ថ្លៃដើមទទួលអតិថិជន (CPA)",
+          labelEn: "Cost-per-Acquisition (CPA)",
+          width: 64,
+          color: "c-bright",
+          detailKm: "ថ្លៃដើមជាមធ្យមដើម្បីទទួលបានអតិថិជនទិញម្នាក់ ឬ Lead ម្នាក់។",
+          detailEn: "Average advertising cost required to acquire one customer conversion or sale."
+        },
+        {
+          stepKm: "កម្រិត ២",
+          stepEn: "Step 2",
+          labelKm: "ថ្លៃដើមក្នុងមួយចុច (CPC)",
+          labelEn: "Cost-per-Click (CPC)",
+          width: 52,
+          color: "c-yellow",
+          detailKm: "ថ្លៃដើមផ្សព្វផ្សាយ ÷ ចំនួនចុចសរុប (ឧ. £700,000 ÷ 50,000 clicks = £14.00)។",
+          detailEn: "Media cost divided by clicks (e.g., £700,000 ÷ 50,000 clicks = £14.00)."
+        },
+        {
+          stepKm: "កម្រិត ១",
+          stepEn: "Step 1",
+          labelKm: "គុណភាព (អត្រាបំប្លែង)",
+          labelEn: "Quality = Conversion Rate",
+          width: 42,
+          color: "c-pinksoft",
+          detailKm: "អត្រាបំប្លែង = ការបំប្លែង ÷ អ្នកចូលទស្សនា · Engagement % = 100 - Bounce Rate %។",
+          detailEn: "Conversion Rate = Conversions ÷ Visits · Engagement % = 100 - Bounce Rate %."
+        },
+        {
+          stepKm: "កម្រិត ០",
+          stepEn: "Step 0",
+          labelKm: "បរិមាណអ្នកទស្សនា (Reach)",
+          labelEn: "Volume = Visitors / Reach (%)",
+          width: 32,
+          color: "c-bluesoft",
+          detailKm: "ចំនួនអ្នកទស្សនាតែមួយគត់ និងភាគរយនៃទីផ្សារគោលដៅដែលបានឃើញការផ្សាយ។",
+          detailEn: "Unique visitors and percentage of target audience reached by the campaign."
+        }
+      ];
+
+      // Slide 10 Mode 1 (PDF Slide 9 stacked mix) & Mode 2 (PDF Slide 35 ROI)
+      const stackedMixRows = [
+        {
+          titleKm: "ឆ្លើយតបផ្ទាល់ — ថវិកា £50k",
+          titleEn: "Direct Response — £50k Budget",
+          segs: [
+            { pct: 60, color: "blue", text: "60%" },
+            { pct: 10, color: "pink", text: "10%" },
+            { pct: 30, color: "yellow", text: "30%" }
+          ],
+          infoKm: "Direct £50k៖ PPC 60% · Display 10% · Affiliates 30% — សាកល្បង ២–៤ សប្តាហ៍ផ្តោតលើប៉ុស្តិ៍ចំណេញ។",
+          infoEn: "Direct £50k: 60% PPC · 10% Display · 30% Affiliates — 2–4 week test prioritizing cost-effective volume."
+        },
+        {
+          titleKm: "ឆ្លើយតបផ្ទាល់ — ថវិកា £500k",
+          titleEn: "Direct Response — £500k Budget",
+          segs: [
+            { pct: 40, color: "blue", text: "40%" },
+            { pct: 40, color: "pink", text: "40%" },
+            { pct: 20, color: "yellow", text: "20%" }
+          ],
+          infoKm: "Direct £500k៖ PPC 40% · Display 40% · Affiliates 20% — ផែនការ ១២ ខែពង្រីកបណ្តាញថ្មី។",
+          infoEn: "Direct £500k: 40% PPC · 40% Display · 20% Affiliates — 12-month plan expanding display networks."
+        },
+        {
+          titleKm: "កសាងម៉ាកយីហោ — ថវិកា £50k",
+          titleEn: "Brand Building — £50k Budget",
+          segs: [
+            { pct: 20, color: "blue", text: "20%" },
+            { pct: 80, color: "pink", text: "80%" }
+          ],
+          infoKm: "Brand £50k៖ PPC 20% · Display 80% — សាកល្បង ៤ សប្តាហ៍លើគេហទំព័រគោលដៅពេល Peak។",
+          infoEn: "Brand £50k: 20% PPC · 80% Display — 4-week peak-time test on highly targeted key sites."
+        },
+        {
+          titleKm: "កសាងម៉ាកយីហោ — ថវិកា £500k",
+          titleEn: "Brand Building — £500k Budget",
+          segs: [
+            { pct: 40, color: "blue", text: "40%" },
+            { pct: 60, color: "pink", text: "60%" }
+          ],
+          infoKm: "Brand £500k៖ PPC 40% · Display 60% — រហូតដល់ ១២ ខែរួមជាមួយ Sponsorships & Interactive formats។",
+          infoEn: "Brand £500k: 40% PPC · 60% Display — up to 12 months with sponsorships & interactive formats."
+        }
+      ];
+
+      const roiDataset = {
+        max: 50,
+        bars: [
+          {
+            labelKm: "Paid\nSearch",
+            labelEn: "Paid\nSearch",
+            value: 42,
+            display: "42%",
+            color: "blue",
+            infoKm: "Paid Search (CPC)៖ ថវិកា £30k · 7.5M impr · 2% CTR · លក់ 150k (72.7%) · ចំណេញ £2.22M (ROI 42%)។",
+            infoEn: "Paid Search (CPC): £30k budget · 7.5M impr · 2% CTR · 150k sales (72.7%) · £2.22M profit (42% ROI)."
+          },
+          {
+            labelKm: "Natural\nSEO",
+            labelEn: "Natural\nSEO",
+            value: 42,
+            display: "42%",
+            color: "pink",
+            infoKm: "Natural Search (SEO)៖ ថវិកា £10k · 25M impr · 0.2% CTR · លក់ 50k (24.2%) · ចំណេញ £740k (ROI 42%)។",
+            infoEn: "Natural Search (SEO): £10k budget · 25M impr · 0.2% CTR · 50k sales (24.2%) · £740k profit (42% ROI)."
+          },
+          {
+            labelKm: "Ad\nBuys",
+            labelEn: "Ad\nBuys",
+            value: 25,
+            display: "25%",
+            color: "yellow",
+            infoKm: "Ad Buys (CPM)៖ ថវិកា £10k · 1M impr · £10 CPM · លក់ 2k · ចំណេញ £20k (ROI 25%)។",
+            infoEn: "Ad Buys (CPM): £10k budget · 1M impr · £10 CPM · 2k sales · £20k profit (25% ROI)."
+          },
+          {
+            labelKm: "Ad\nNetwork",
+            labelEn: "Ad\nNetwork",
+            value: 25,
+            display: "25%",
+            color: "blue",
+            infoKm: "Ad Network (CPM)៖ ថវិកា £10k · 1M impr · £10 CPM · លក់ 2k · ចំណេញ £20k (ROI 25%)។",
+            infoEn: "Ad Network (CPM): £10k budget · 1M impr · £10 CPM · 2k sales · £20k profit (25% ROI)."
+          },
+          {
+            labelKm: "Affiliates\n(CPA)",
+            labelEn: "Affiliates\n(CPA)",
+            value: 11.1,
+            display: "11.1%",
+            color: "pink",
+            infoKm: "Affiliates (CPA)៖ ថវិកា £10k · 1M impr · £10 CPA · លក់ 1k · ចំណេញ £5k (ROI 11.1%)។",
+            infoEn: "Affiliates (CPA): £10k budget · 1M impr · £10 CPA · 1k sales · £5k profit (11.1% ROI)."
+          },
+          {
+            labelKm: "Aggregators\n(CPA)",
+            labelEn: "Aggregators\n(CPA)",
+            value: 11.1,
+            display: "11.1%",
+            color: "yellow",
+            infoKm: "Aggregators (CPA)៖ ថវិកា £10k · 500k impr · £10 CPA · លក់ 1k · ចំណេញ £5k (ROI 11.1%)។",
+            infoEn: "Aggregators (CPA): £10k budget · 500k impr · £10 CPA · 1k sales · £5k profit (11.1% ROI)."
+          }
+        ]
+      };
+
+      const overviewMeta = [
+        { num: 1, titleKm: "ទំព័រដើម", titleEn: "Title Slide", descKm: "ជំពូកទី ៨ និង Flork ៣", descEn: "Chapter 8 intro & 3 Florks", badge: "🎯" },
+        { num: 2, titleKm: "សមាជិក ៥ នាក់", titleEn: "Our Team (5)", descKm: "តួនាទី ៥ និងឈ្មោះកែប្រែបាន", descEn: "5 roles with editable names", badge: "👥" },
+        { num: 3, titleKm: "ជំហានទាំង ៦", titleEn: "6-Step Roadmap", descKm: "ដំណើរការរៀបចំផែនការ ៦ ជំហាន", descEn: "6 campaign planning steps", badge: "🗺️" },
+        { num: 4, titleKm: "Push ទល់ Pull", titleEn: "Push vs. Pull", descKm: "ឌីជីថល ទល់ បុរាណ & Schramm", descEn: "Digital vs. Traditional media", badge: "⚡" },
+        { num: 5, titleKm: "ជណ្ដើរវាស់វែង", titleEn: "Goal Ladder", descKm: "កម្រិត ០ → ៦ (Reach ដល់ LTV)", descEn: "Step 0 to 6 measurement ladder", badge: "🪜" },
+        { num: 6, titleKm: "Funnel & SMART", titleEn: "Ad Funnel & SMART", descKm: "21.7M → 50k → 16.7k → 1,770", descEn: "£700k funnel & SMART goals", badge: "📈" },
+        { num: 7, titleKm: "ការវិភាគ Insight", titleEn: "Campaign Insight", descKm: "អតិថិជន ការស្វែងរក គូប្រកួត & 7 Models", descEn: "Audience, search & 7 eBiz models", badge: "🔍" },
+        { num: 8, titleKm: "តារាងកំណត់គោលដៅ", titleEn: "Targeting Table", descKm: "អថេរ ៦ & ការវិភាគ RFM", descEn: "6 variables, RFM & 4 channels", badge: "🎯" },
+        { num: 9, titleKm: "មាតិកា & CTA", titleEn: "Content Matrix", descKm: "Entertain, Inspire, Educate, Convince", descEn: "2×2 matrix & CTA offers", badge: "💡" },
+        { num: 10, titleKm: "ថវិកា & Media Mix", titleEn: "Budget & Mix", descKm: "Direct/Brand £50k–£500k & ROI", descEn: "Stacked mix & £100k ROI chart", badge: "📊" },
+        { num: 11, titleKm: "ប្រតិទិន ១២ ខែ", titleEn: "12-Month Plan", descKm: "មករា–ធ្នូ & Multi-Touch", descEn: "Jan–Dec schedule & attribution", badge: "📅" },
+        { num: 12, titleKm: "ករណី Facebook", titleEn: "Facebook Case", descKm: "យុទ្ធសាស្ត្រ ១៨ ខែ & ហានិភ័យ", descEn: "18-mo strategy, metrics & risks", badge: "🏆" },
+        { num: 13, titleKm: "សូមអរគុណ", titleEn: "Thank You", descKm: "សំណួរ-ចម្លើយ & Flork គ្រវីដៃ", descEn: "Waving Florks & Q&A session", badge: "👋" }
+      ];
+
+      // Scale 1280x720 stage to fit viewport cleanly
+      function scaleStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const padX = document.fullscreenElement ? 16 : 32;
+        const padY = document.fullscreenElement ? 16 : 32;
+        const scale = Math.min((vw - padX) / 1280, (vh - padY) / 720, 1.45);
+        stage.style.transform = "scale(" + Math.max(0.25, scale).toFixed(4) + ")";
+      }
+
+      // Navigate to slide
+      function goToSlide(num) {
+        const target = Math.max(1, Math.min(TOTAL_SLIDES, num));
+        currentSlide = target;
+
+        slides.forEach(function (slide, idx) {
+          slide.classList.toggle("is-active", idx + 1 === currentSlide);
+        });
+
+        slideCounter.textContent = currentSlide + " / " + TOTAL_SLIDES;
+        const pct = (currentSlide / TOTAL_SLIDES) * 100;
+        progressFill.style.width = pct.toFixed(4) + "%";
+        progressTrack.setAttribute("aria-valuenow", String(currentSlide));
+
+        btnPrev.disabled = currentSlide === 1;
+        btnPrev.style.opacity = currentSlide === 1 ? "0.45" : "1";
+        btnNext.disabled = currentSlide === TOTAL_SLIDES;
+        btnNext.style.opacity = currentSlide === TOTAL_SLIDES ? "0.45" : "1";
+
+        if (currentSlide === 5) {
+          animateLadder();
+        }
+        if (currentSlide === 10) {
+          animateMediaChart();
+        }
+        renderOverviewGrid();
+      }
+
+      // Render Slide 5 Ladder
+      function renderLadder() {
+        ladderList.innerHTML = "";
+        ladderData.forEach(function (item, idx) {
+          const row = document.createElement("div");
+          row.className = "ladder-row" + (idx === selectedLadderIndex ? " is-selected" : "");
+          row.setAttribute("tabindex", "0");
+          row.setAttribute("role", "button");
+
+          const lbl = document.createElement("div");
+          lbl.className = "ladder-label";
+          lbl.textContent = currentLang === "km" ? item.stepKm : item.stepEn;
+
+          const track = document.createElement("div");
+          track.className = "ladder-track";
+
+          const bar = document.createElement("div");
+          bar.className = "ladder-bar " + item.color;
+          bar.dataset.targetWidth = item.width + "%";
+          bar.style.width = "0%";
+
+          const txt = document.createElement("span");
+          txt.className = "ladder-bar-text";
+          txt.textContent = currentLang === "km" ? item.labelKm : item.labelEn;
+
+          bar.appendChild(txt);
+          track.appendChild(bar);
+          row.appendChild(lbl);
+          row.appendChild(track);
+          ladderList.appendChild(row);
+
+          function selectRung() {
+            selectedLadderIndex = idx;
+            Array.from(ladderList.children).forEach(function (r, i) {
+              r.classList.toggle("is-selected", i === idx);
+            });
+            ladderDetailTitle.textContent = (currentLang === "km" ? item.stepKm : item.stepEn) + " · " + (currentLang === "km" ? item.labelKm : item.labelEn);
+            ladderDetailBody.textContent = currentLang === "km" ? item.detailKm : item.detailEn;
+          }
+
+          row.addEventListener("mouseenter", selectRung);
+          row.addEventListener("click", selectRung);
+          row.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectRung();
+            }
+          });
+        });
+
+        const cur = ladderData[selectedLadderIndex];
+        ladderDetailTitle.textContent = (currentLang === "km" ? cur.stepKm : cur.stepEn) + " · " + (currentLang === "km" ? cur.labelKm : cur.labelEn);
+        ladderDetailBody.textContent = currentLang === "km" ? cur.detailKm : cur.detailEn;
+
+        if (currentSlide === 5) {
+          animateLadder();
+        }
+      }
+
+      function animateLadder() {
+        const bars = ladderList.querySelectorAll(".ladder-bar");
+        bars.forEach(function (bar) { bar.style.width = "0%"; });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            bars.forEach(function (bar, idx) {
+              setTimeout(function () {
+                bar.style.width = bar.dataset.targetWidth || "50%";
+              }, idx * 65);
+            });
+          });
+        });
+      }
+
+      // Render Slide 10 Chart (Mode 1: Stacked Direct/Brand Mix, Mode 2: ROI Bar Chart)
+      function renderMediaChart() {
+        chartBody.innerHTML = "";
+        btnMix.classList.toggle("is-active", chartMode === "mix");
+        btnRoi.classList.toggle("is-active", chartMode === "roi");
+        chartLegend.style.display = chartMode === "mix" ? "flex" : "none";
+
+        chartTitle.textContent =
+          chartMode === "mix"
+            ? i18n[currentLang].chartTitleMix
+            : i18n[currentLang].chartTitleRoi;
+
+        if (chartMode === "mix") {
+          const wrap = document.createElement("div");
+          wrap.className = "stacked-rows";
+
+          stackedMixRows.forEach(function (rowItem, idx) {
+            const row = document.createElement("div");
+            row.className = "stacked-row" + (idx === selectedBarIndex ? " is-selected" : "");
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("role", "button");
+
+            const ttl = document.createElement("div");
+            ttl.className = "stacked-row-title";
+            ttl.textContent = currentLang === "km" ? rowItem.titleKm : rowItem.titleEn;
+
+            const track = document.createElement("div");
+            track.className = "stacked-track";
+
+            rowItem.segs.forEach(function (seg) {
+              const s = document.createElement("div");
+              s.className = "stacked-seg " + seg.color;
+              s.dataset.targetWidth = seg.pct + "%";
+              s.style.width = "0%";
+              s.textContent = seg.text;
+              track.appendChild(s);
+            });
+
+            row.appendChild(ttl);
+            row.appendChild(track);
+            wrap.appendChild(row);
+
+            function selectRow() {
+              selectedBarIndex = idx;
+              Array.from(wrap.children).forEach(function (c, i) {
+                c.classList.toggle("is-selected", i === idx);
+              });
+              chartDetailText.textContent = currentLang === "km" ? rowItem.infoKm : rowItem.infoEn;
+            }
+
+            row.addEventListener("mouseenter", selectRow);
+            row.addEventListener("click", selectRow);
+            row.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectRow();
+              }
+            });
+          });
+
+          chartBody.appendChild(wrap);
+          const curRow = stackedMixRows[Math.min(selectedBarIndex, stackedMixRows.length - 1)];
+          chartDetailText.textContent = currentLang === "km" ? curRow.infoKm : curRow.infoEn;
+        } else {
+          const area = document.createElement("div");
+          area.className = "bar-chart-area";
+          const labelsRow = document.createElement("div");
+          labelsRow.className = "bar-labels-row";
+
+          roiDataset.bars.forEach(function (bar, index) {
+            const col = document.createElement("div");
+            col.className = "bar-col" + (index === selectedBarIndex ? " is-selected" : "");
+            col.setAttribute("tabindex", "0");
+            col.setAttribute("role", "button");
+
+            const val = document.createElement("div");
+            val.className = "bar-val";
+            val.textContent = bar.display;
+
+            const rect = document.createElement("div");
+            rect.className = "bar-rect " + bar.color;
+            const heightPct = Math.max(12, Math.round((bar.value / roiDataset.max) * 84));
+            rect.dataset.targetHeight = heightPct + "%";
+            rect.style.height = "0%";
+
+            col.appendChild(val);
+            col.appendChild(rect);
+            area.appendChild(col);
+
+            const lbl = document.createElement("div");
+            lbl.className = "bar-label";
+            lbl.innerText = currentLang === "km" ? bar.labelKm : bar.labelEn;
+            labelsRow.appendChild(lbl);
+
+            function selectBar() {
+              selectedBarIndex = index;
+              Array.from(area.children).forEach(function (c, idx) {
+                c.classList.toggle("is-selected", idx === index);
+              });
+              chartDetailText.textContent = currentLang === "km" ? bar.infoKm : bar.infoEn;
+            }
+
+            col.addEventListener("mouseenter", selectBar);
+            col.addEventListener("click", selectBar);
+            col.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectBar();
+              }
+            });
+          });
+
+          chartBody.appendChild(area);
+          chartBody.appendChild(labelsRow);
+          const curBar = roiDataset.bars[Math.min(selectedBarIndex, roiDataset.bars.length - 1)];
+          chartDetailText.textContent = currentLang === "km" ? curBar.infoKm : curBar.infoEn;
+        }
+
+        if (currentSlide === 10) {
+          animateMediaChart();
+        }
+      }
+
+      function animateMediaChart() {
+        if (chartMode === "mix") {
+          const segs = chartBody.querySelectorAll(".stacked-seg");
+          segs.forEach(function (s) { s.style.width = "0%"; });
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              segs.forEach(function (s, idx) {
+                setTimeout(function () {
+                  s.style.width = s.dataset.targetWidth || "30%";
+                }, idx * 45);
+              });
+            });
+          });
+        } else {
+          const rects = chartBody.querySelectorAll(".bar-rect");
+          rects.forEach(function (r) { r.style.height = "0%"; });
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              rects.forEach(function (r, idx) {
+                setTimeout(function () {
+                  r.style.height = r.dataset.targetHeight || "50%";
+                }, idx * 65);
+              });
+            });
+          });
+        }
+      }
+
+      // Render Overview Grid Modal
+      function renderOverviewGrid() {
+        overviewGrid.innerHTML = "";
+        overviewMeta.forEach(function (item) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "overview-card" + (item.num === currentSlide ? " is-current" : "");
+
+          const top = document.createElement("div");
+          top.className = "overview-card-top";
+
+          const num = document.createElement("span");
+          num.className = "overview-num";
+          num.textContent = item.num + " / " + TOTAL_SLIDES;
+
+          const icon = document.createElement("span");
+          icon.textContent = item.badge;
+          icon.style.fontSize = "19px";
+
+          top.appendChild(num);
+          top.appendChild(icon);
+
+          const h3 = document.createElement("h3");
+          h3.textContent = currentLang === "km" ? item.titleKm : item.titleEn;
+
+          const p = document.createElement("p");
+          p.textContent = currentLang === "km" ? item.descKm : item.descEn;
+
+          card.appendChild(top);
+          card.appendChild(h3);
+          card.appendChild(p);
+
+          card.addEventListener("click", function () {
+            goToSlide(item.num);
+            toggleOverview(false);
+          });
+
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function toggleOverview(forceState) {
+        const open = typeof forceState === "boolean"
+          ? forceState
+          : !overviewModal.classList.contains("is-open");
+        overviewModal.classList.toggle("is-open", open);
+        btnOverview.classList.toggle("is-active", open);
+        if (open) {
+          renderOverviewGrid();
+        }
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = i18n[lang];
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            if (el.classList.contains("team-name") && el.dataset.edited === "true") {
+              return;
+            }
+            el.textContent = dict[key];
+          }
+        });
+
+        langLabel.textContent = lang === "en" ? "ខ្មែរ / EN" : "EN / ខ្មែរ";
+        updateFullscreenLabel();
+        renderLadder();
+        renderMediaChart();
+        renderOverviewGrid();
+      }
+
+      function updateFullscreenLabel() {
+        const isFs = Boolean(document.fullscreenElement);
+        fullscreenLabel.textContent = isFs
+          ? i18n[currentLang].btnExitFullscreen
+          : i18n[currentLang].btnFullscreen;
+        btnFullscreen.classList.toggle("is-active", isFs);
+      }
+
+      // Editable team names: preserve user edits & blur cleanly on Enter
+      document.querySelectorAll(".team-name").forEach(function (el) {
+        el.addEventListener("input", function () {
+          el.dataset.edited = "true";
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            el.blur();
+          }
+        });
+      });
+
+      // Flork click bounce easter egg
+      document.querySelectorAll(".flork-wrap").forEach(function (flork) {
+        flork.addEventListener("click", function () {
+          flork.classList.remove("is-bouncing");
+          void flork.offsetWidth;
+          flork.classList.add("is-bouncing");
+        });
+      });
+
+      // Button events
+      btnPrev.addEventListener("click", function () { goToSlide(currentSlide - 1); });
+      btnNext.addEventListener("click", function () { goToSlide(currentSlide + 1); });
+      btnReplay.addEventListener("click", function () { goToSlide(1); });
+      btnFullscreen.addEventListener("click", toggleFullscreen);
+      btnOverview.addEventListener("click", function () { toggleOverview(); });
+      btnCloseOverview.addEventListener("click", function () { toggleOverview(false); });
+      overviewModal.addEventListener("click", function (e) {
+        if (e.target === overviewModal) {
+          toggleOverview(false);
+        }
+      });
+
+      btnLang.addEventListener("click", function () {
+        applyLanguage(currentLang === "en" ? "km" : "en");
+      });
+
+      btnMix.addEventListener("click", function () {
+        chartMode = "mix";
+        selectedBarIndex = 0;
+        renderMediaChart();
+      });
+
+      btnRoi.addEventListener("click", function () {
+        chartMode = "roi";
+        selectedBarIndex = 0;
+        renderMediaChart();
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (e) {
+        const active = document.activeElement;
+        if (active && active.isContentEditable) {
+          if (e.key === "Escape") {
+            active.blur();
+          }
+          return;
+        }
+
+        if (overviewModal.classList.contains("is-open")) {
+          if (e.key === "Escape" || e.key === "g" || e.key === "G" || e.key === "o" || e.key === "O") {
+            e.preventDefault();
+            toggleOverview(false);
+          }
+          return;
+        }
+
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === " " && (!active || active.tagName !== "BUTTON")) {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          goToSlide(1);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          goToSlide(TOTAL_SLIDES);
+        } else if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key === "g" || e.key === "G" || e.key === "o" || e.key === "O") {
+          e.preventDefault();
+          toggleOverview(true);
+        }
+      });
+
+      // Touch swipe support
+      let touchStartX = null;
+      stage.addEventListener("touchstart", function (e) {
+        if (e.changedTouches && e.changedTouches.length === 1) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+
+      stage.addEventListener("touchend", function (e) {
+        if (touchStartX === null || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) goToSlide(currentSlide + 1);
+          else goToSlide(currentSlide - 1);
+        }
+      }, { passive: true });
+
+      window.addEventListener("load", scaleStage);
+      window.addEventListener("resize", scaleStage);
+      document.addEventListener("fullscreenchange", function () {
+        scaleStage();
+        updateFullscreenLabel();
+      });
+
+      // Initialize in Khmer mode matching the reference slide deck
+      scaleStage();
+      applyLanguage("km");
+      goToSlide(1);
+    })();
+  </script>
+</body>
+</html>
